@@ -536,6 +536,8 @@ public class Animation
 			}
 			
 			processAnimation(Constants.BACK, print_writers, "anim_Leaderboard", "START");
+//			 processAnimation(Constants.BACK, print_writers, "anim_LeaderboardNormal$Highlight" + whatToProcess.split(",")[2].split("_")[0] + "_In", "START");
+//			 this.prevWhichPlayer = whatToProcess.split(",")[2].split("_")[0];
 			processAnimation(Constants.BACK, print_writers, "Loop", "START");
 			
 			this.whichGraphicOnScreen = whatToProcess;

@@ -22455,6 +22455,9 @@ public class ALL_FF
 					            .orElse(null);
 					}
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+							+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp" + 
 							"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, player.getFull_name(), "", null, 0, foreignLanguageDataList);
@@ -22539,6 +22542,9 @@ public class ALL_FF
 					}
 					
 					//team = Teams.stream().filter(tm -> tm.getTeamId() == player.getTeamId()).findAny().orElse(null);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+							+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
 					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp" + 
 							"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
