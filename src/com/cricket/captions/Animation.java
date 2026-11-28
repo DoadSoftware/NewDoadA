@@ -6366,8 +6366,8 @@ public class Animation
 						processAnimation(Constants.BACK, print_writers, "anim_Change$Batting_Card", "START");
 						break;
 					case "Alt_F9": case "Shift_T":
-						if(whatToProcess.split(",")[0].equalsIgnoreCase("Alt_F9") && 
-								whatToProcess.split(",")[0].equalsIgnoreCase("Shift_T")) {
+						if(!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase("Alt_F9") && 
+								!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase("Shift_T")) {
 							processAnimation(Constants.BACK, print_writers, "anim_Change$TeamSingle", "START");
 						}
 						break;
@@ -6396,8 +6396,8 @@ public class Animation
 						processAnimation(Constants.BACK, print_writers, "anim_Change$PointsTable", "START");
 						break;
 					case "Control_Shift_F1": case "Control_Shift_F2":
-						if(whatToProcess.split(",")[0].equalsIgnoreCase("Control_Shift_F1") && 
-								whatToProcess.split(",")[0].equalsIgnoreCase("Control_Shift_F2")) {
+						if(!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase("Control_Shift_F1") && 
+								!whichGraphicOnScreen.split(",")[0].equalsIgnoreCase("Control_Shift_F2")) {
 							processAnimation(Constants.BACK, print_writers, "anim_Change$BattingCard_Performer", "START");
 						}
 						
@@ -9893,6 +9893,11 @@ public class Animation
 					case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_F8":
 						previewCommand = "anim_LeaderboardNormal$In_Out 2.120 anim_LeaderboardNormal$In_Out$Essentials 2.120 anim_LeaderboardNormal$In_Out$Essentials$In 0.900 "
 								+ "anim_LeaderboardNormal$In_Out$Main$Summary 2.120 anim_LeaderboardNormal$In_Out$Main$Summary$In 1.761";
+						switch (whatToProcess.split(",")[0]) {
+						 case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_F8":
+							 previewCommand = previewCommand + " anim_LeaderboardNormal$Highlight" + whatToProcess.split(",")[2].split("_")[0] + "_In 0.860";
+							break;
+						}
 						break;
 						
 					case "F1": case "F2": case "Alt_F9": case "Shift_T": case "Control_F7": case "F4": case "Control_F10": case "Shift_F10": case "Control_F11":
@@ -10481,7 +10486,7 @@ public class Animation
 				switch(config.getBroadcaster()) {
 				case Constants.ILT20:
 					switch(whatToProcess.split(",")[0]) {
-					case "z": case "x": case "c": case "v": case "Control_z": case "Control_x":
+					case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_F8":
 						previewCommand = "anim_LeaderboardNormal$In_Out 2.120 anim_LeaderboardNormal$In_Out$Essentials 2.120 anim_LeaderboardNormal$In_Out$Essentials$In 0.900 "
 								+ "anim_LeaderboardNormal$In_Out$Main$Summary 2.120 anim_LeaderboardNormal$In_Out$Main$Summary$In 1.761 anim_LeaderboardNormal$Change_Image 1.281 "
 								+ "anim_LeaderboardNormal$Highlight" + whatToProcess.split(",")[2].split("_")[0] + "_In 0.860 anim_LeaderboardNormal$Highlight" + prevWhichPlayer + "_Out 0.860";

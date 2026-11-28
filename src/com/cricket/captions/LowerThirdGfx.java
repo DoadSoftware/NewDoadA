@@ -14577,7 +14577,7 @@ public class LowerThirdGfx
 								+ row_id + "$Role$Hindi$txt_Role*GEOM*TEXT SET " + bc.getRuns() + "* (" + bc.getBalls() + ")" + " \0",print_writers);
   					}else {
   						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_PlayingXI$SublineGrp$Rows$Row"
-								+ row_id + "$Role$English$txt_Role*GEOM*TEXT SET " + bc.getRuns() + "* (" + bc.getBalls() + ")" + " \0",print_writers);
+								+ row_id + "$Role$English$txt_Role*GEOM*TEXT SET " + bc.getRuns() + " (" + bc.getBalls() + ")" + " \0",print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_PlayingXI$SublineGrp$Rows$Row"
 								+ row_id + "$Role$Hindi$txt_Role*GEOM*TEXT SET " + bc.getRuns() + " (" + bc.getBalls() + ")" + " \0",print_writers);
   					}
