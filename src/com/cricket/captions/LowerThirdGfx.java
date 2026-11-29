@@ -259,6 +259,7 @@ public class LowerThirdGfx
 						+ "$Imapct$select_Impact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 				break;
 			case "F5": case "F9": case "Control_F5": case "Control_F9": case "Shift_F5": case "Shift_F9": case "F7": case "F11": case "Control_s": case "Control_f":
+			case "l":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$TitleGrp$TitleAll$PositionX$Side" + whichSide 
 						+ "$Imapct$select_Impact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 				impactType = CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), playerId);
@@ -4446,6 +4447,162 @@ public class LowerThirdGfx
 									this_data_str.get(4)},null,new String[] {"WITHOUT"},new String[] {"-165","-90","-8","72","157"});
 				}
 				break;
+			case Constants.ILT20:
+				switch (WhichProfile.toUpperCase()) {
+				case "ILT20_CAREER": case "DT20": case "ILT20_SEASON_4": case "IT20":
+					player = CricketFunctions.getPlayerFromMatchData(FirstPlayerId, matchAllData); 
+					
+					if(player == null) {
+						return "PopulateL3rdPlayerProfile: Player Id not found [" + FirstPlayerId + "]";
+					}
+					
+					if(matchAllData.getSetup().getHomeTeamId() == player.getTeamId()) {
+						team = matchAllData.getSetup().getHomeTeam();
+					} else if(matchAllData.getSetup().getAwayTeamId() == player.getTeamId()) {
+						team = matchAllData.getSetup().getAwayTeam();
+					} 
+					
+					if(team == null) {
+						return "PopulateL3rdPlayerProfile: Team Id not found [" + player.getTeamId() + "]";
+					}
+					
+					
+					statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase(WhichProfile.toUpperCase())).findAny().orElse(null);
+					if(statsType == null) {
+						return "PopulateL3rdPlayerProfile: Stats Type not found for profile [" + WhichProfile + "]";
+					}
+					
+					stat = statistics.stream().filter(st -> st.getPlayerID() == FirstPlayerId && statsType.getStatsId() == st.getStatsTypeId() 
+							&& st.getSubsStatsType() == null).findAny().orElse(null);
+					if(stat == null) {
+						return "PopulateL3rdPlayerProfile: Stats not found for Player Id [" + FirstPlayerId + "]";
+					}
+					
+					switch (WhichProfile.toUpperCase()) {
+					case "ILT20_CAREER": case "DT20":
+						statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("DT20")).findAny().orElse(null);
+						stat.setStats_type(statsType);
+						
+						stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
+				        stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
+						break;
+					}
+					
+					if(CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(),2,"-").equalsIgnoreCase("0.00")) {
+						economy = "-";
+					}else {
+						economy = CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(),2,"-");
+					}
+					
+					if(CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 1).trim().isEmpty()) {
+						strikeRate = "-";
+					}else {
+						strikeRate = String.valueOf(CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 0));
+					}
+					
+					if(stat.getRuns() == 0) {
+						runs = "-";
+					}else {
+						runs = String.format("%,d\n", stat.getRuns());
+					}
+					
+					lowerThird = new LowerThird("", player.getFirstname(), player.getSurname(), WhichProfile, "", "", 2, player.getNationality(),
+							team.getTeamBadge(), new String[]{"MATCHES","RUNS","S/R","WICKETS","ECONOMY"}, new String[]{String.valueOf(stat.getMatches()), 
+									String.format("%,d\n", stat.getRuns()),strikeRate,String.valueOf(stat.getWickets()),economy},null,null,
+							new String[] {"0","150","300","450","600"});
+					break;
+				case "THIS SEASON":
+					addPastDataToCurr = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, 
+							headToHead,cricketService, matchAllData, past_tournament_stats);
+					
+					if(addPastDataToCurr == null) {
+						return "addPastDataToCurr is Null";
+					}
+					
+					for(Tournament tourn : addPastDataToCurr) {
+						for(BestStats bs : tourn.getBatsman_best_Stats()) {
+							top_batsman_beststats.add(bs);
+						}
+						for(BestStats bfig : tourn.getBowler_best_Stats()) {
+							top_bowler_beststats.add(bfig);
+						}
+					}
+					
+					Collections.sort(top_batsman_beststats, new CricketFunctions.PlayerBestStatsComparator());
+					Collections.sort(top_bowler_beststats, new CricketFunctions.PlayerBestStatsComparator());
+					
+					tournament = addPastDataToCurr.stream().filter(tourn -> tourn.getPlayerId() == Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
+					player = Players.stream().filter(plyr -> plyr.getPlayerId() == Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
+					team = Teams.stream().filter(tm -> tm.getTeamId() == tournament.getPlayer().getTeamId()).findAny().orElse(null);
+					teamName = team.getTeamBadge();
+					
+					if(CricketFunctions.generateStrikeRate(tournament.getRuns(), 
+							tournament.getBallsFaced(), 1).trim().isEmpty()) {
+						bat_sr = "-"; 
+					}else {
+						bat_sr = CricketFunctions.generateStrikeRate(tournament.getRuns(), tournament.getBallsFaced(), 0);
+					}
+					
+					if(tournament.getRunsConceded() == 0 && tournament.getBallsBowled() == 0) {
+						economy = "-";
+					}else {
+						economy_rate = (Double.valueOf(tournament.getRunsConceded())) / tournament.getBallsBowled();
+						economy_rate = economy_rate * 6;
+						DecimalFormat df_b = new DecimalFormat("0.00");
+						economy = df_b.format(economy_rate);
+					}
+					
+					lowerThird = new LowerThird("", player.getFirstname(), player.getSurname(), "THIS SEASON", "", "", 2, player.getNationality(),
+							team.getTeamBadge(), new String[]{"MATCHES","RUNS","S/R","WICKETS","ECONOMY"}, new String[]{String.valueOf(tournament.getMatches()), 
+									String.format("%,d\n", tournament.getRuns()),bat_sr,String.valueOf(tournament.getWickets()),economy},null,null,
+							new String[] {"0","150","300","450","600"});
+					break;
+				case "THIS_MATCH":
+					for(Inning inn : matchAllData.getMatch().getInning()) {
+						if(battingCard == null) {
+							battingCard = inn.getBattingCard().stream().filter(bc->bc.getPlayerId() == 
+									FirstPlayerId).findAny().orElse(null);
+						}
+						
+						if(inn.getBowlingCard() != null && inn.getBowlingCard().size() > 0) {
+							if(bowlingCard == null) {
+								bowlingCard = inn.getBowlingCard().stream().filter(boc->boc.getPlayerId() == 
+										FirstPlayerId).findAny().orElse(null);
+							}
+						}
+					}
+					
+					team = Teams.stream().filter(team->team.getTeamId() == battingCard.getPlayer().getTeamId()).findAny().orElse(null);
+					
+					if(battingCard.getRuns() <= 0) {
+						this_data_str.add("-");
+					}else {
+						this_data_str.add(CricketFunctions.generateStrikeRate(battingCard.getRuns(), battingCard.getBalls(), 1));
+					}
+					
+					if(bowlingCard == null) {
+						this_data_str.add("-");
+						this_data_str.add("-");
+						this_data_str.add("-");
+					}else {
+						this_data_str.add(CricketFunctions.OverBalls(bowlingCard.getOvers(), bowlingCard.getBalls()));
+						this_data_str.add(String.valueOf(bowlingCard.getWickets()));
+						
+						if(bowlingCard.getEconomyRate() == null) {
+							this_data_str.add("-");
+						}else {
+							this_data_str.add(bowlingCard.getEconomyRate());
+						}
+					}
+					player = battingCard.getPlayer();
+					
+					lowerThird = new LowerThird("", battingCard.getPlayer().getFirstname(), battingCard.getPlayer().getSurname(),"THIS MATCH", "","", 2, 
+							player.getNationality(),team.getTeamBadge(), new String[]{"RUNS","BALLS","S/R","OVERS","WICKETS","ECONOMY"},
+							new String[]{String.valueOf(battingCard.getRuns()), String.valueOf(battingCard.getBalls()), this_data_str.get(0),this_data_str.get(1),
+							this_data_str.get(2),this_data_str.get(3)},null,null,new String[] {"0","120","240","360","480","600"});
+					break;
+				}
+				break;
 			default:
 				FirstPlayerId = Integer.valueOf(whatToProcess.split(",")[2]);
 				WhichProfile = matchAllData.getSetup().getMatchType();
@@ -4491,11 +4648,20 @@ public class LowerThirdGfx
 						economy = df_b.format(economy_rate);
 					}
 					
-					lowerThird = new LowerThird(player.getFull_name(),team.getTeamName1(), "","THIS TOURNAMENT", "","", 
-							2, "" ,team.getTeamBadge(),new String[]{"MATCHES","RUNS","S/R","WICKETS","ECONOMY"},
-							new String[]{String.valueOf(tournament.getMatches()), String.format("%,d\n", tournament.getRuns()),
-									bat_sr,String.valueOf(tournament.getWickets()),economy},null,
-							null,new String[] {"-174","-106.0","-49.0","10","79.0","163"});
+					switch(config.getBroadcaster()) {
+					case Constants.ILT20:
+						lowerThird = new LowerThird("ILT20 SEASON 5", player.getFirstname(), player.getSurname(),"", "", "", 2, player.getNationality(),
+								team.getTeamBadge(), new String[]{"MATCHES","RUNS","S/R","WICKETS","ECONOMY"}, new String[]{String.valueOf(tournament.getMatches()), 
+										String.format("%,d\n", tournament.getRuns()),bat_sr,String.valueOf(tournament.getWickets()),economy},null,null,
+								new String[] {"0","150","300","450","600"});
+						break;
+					default:
+						lowerThird = new LowerThird(player.getFull_name(),team.getTeamName1(), "","THIS TOURNAMENT", "","", 2, "" ,team.getTeamBadge(),
+								new String[]{"MATCHES","RUNS","S/R","WICKETS","ECONOMY"},new String[]{String.valueOf(tournament.getMatches()), 
+										String.format("%,d\n", tournament.getRuns()),bat_sr,String.valueOf(tournament.getWickets()),economy},null,
+								null,new String[] {"-174","-106.0","-49.0","10","79.0","163"});
+						break;
+					}
 				}else {
 					
 					for(Inning inn : matchAllData.getMatch().getInning()) {
@@ -4537,6 +4703,7 @@ public class LowerThirdGfx
 						}
 					}
 					player = battingCard.getPlayer();
+					
 					lowerThird = new LowerThird(battingCard.getPlayer().getFull_name(),team.getTeamName1(), "","THIS MATCH", "","", 2, "",
 							team.getTeamBadge(), new String[]{"RUNS","BALLS","S/R","OVERS","WICKETS","ECONOMY"},
 							new String[]{String.valueOf(battingCard.getRuns()), String.valueOf(battingCard.getBalls()), 
@@ -4550,6 +4717,7 @@ public class LowerThirdGfx
 			
 			status = PopulateL3rdHeader(whatToProcess.split(",")[0],WhichSide);
 			if(status == Constants.OK) {
+				PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 				HideAndShowL3rdSubStrapContainers(WhichSide);
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
@@ -5141,9 +5309,8 @@ public class LowerThirdGfx
 			targetType = null;
 			
 			if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER) && matchAllData.getSetup().getMaxOvers() == 1) {
-			    summary = "NEED " + CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + " RUNS TO WIN FROM "
-			            + (matchAllData.getSetup().getMaxOvers()*6) + " BALLS";
-			    target = CricketFunctions.generateTargetAndEquationForeignLanguage("", summary, "BALLS", null, multilanguagedata);
+			    summary = "NEED " + CricketFunctions.GetTargetData(matchAllData).getTargetRuns() + " RUNS TO WIN SUPER OVER";
+			    target = CricketFunctions.generateTargetAndEquationForeignLanguage("", summary, "SUPER OVER", null, multilanguagedata);
 			} else {
 			    if(matchAllData.getSetup().getTargetOvers() != null && matchAllData.getSetup().getTargetRuns() != 0) {
 			        if(matchAllData.getSetup().getTargetOvers() != null && !matchAllData.getSetup().getTargetOvers().isEmpty()) {
@@ -5329,11 +5496,8 @@ public class LowerThirdGfx
 			
 			if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER) && matchAllData.getSetup().getMaxOvers() == 1) {
 			    summary = "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + " RUN" + 
-			    		CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM "
-			            + CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" + 
-			    		CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
-			    target = CricketFunctions.generateTargetAndEquationForeignLanguage("", summary, "BALL" + 
-			    		CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), null, multilanguagedata);
+			    		CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN SUPER OVER";
+			    target = CricketFunctions.generateTargetAndEquationForeignLanguage("", summary, "SUPER OVER", null, multilanguagedata);
 			} else {
 			    if(matchAllData.getSetup().getTargetOvers() != null && matchAllData.getSetup().getTargetRuns() != 0) {
 			        if(matchAllData.getSetup().getTargetOvers() != null && !matchAllData.getSetup().getTargetOvers().isEmpty()) {
@@ -7198,7 +7362,7 @@ public class LowerThirdGfx
 	    case Constants.ILT20:
 	    	switch(whatToProcess) {
 	    	case "F5": case "F9": case "Control_F5": case "Control_F9": case "Shift_F5": case "Shift_F9": case "F7": case "F11": case "Control_s": case "Control_f":
-	    		
+	    	case "l":	
 	    		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$TitleGrp$TitleAll$PositionX$Side" + WhichSide + 
 						"$Flag$img_Flag*ACTIVE SET 1\0", print_writers);
     			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$TitleGrp$TitleAll$PositionX$Side" + WhichSide + 
@@ -12477,7 +12641,7 @@ public class LowerThirdGfx
 //				break;
 			case "F5": case "F9": case "Control_a": case "Control_F5": case "Control_F9": case "d": case "e": case "Control_h": case "Alt_Shift_F3":
 			case "u": case "Shift_F3": case "Shift_F5": case "Shift_F9": case "Alt_F12": case "Control_F3": case "Alt_Shift_F12": case "F7": case "F11":
-			case "Control_Shift_Q": case "Control_s": case "Control_f":
+			case "Control_Shift_Q": case "Control_s": case "Control_f": case "l":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$InfoBase_Out$Side" + whichSide + "$img_Base3"
 						+ "*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide + "$img_Text3"
@@ -14259,7 +14423,7 @@ public class LowerThirdGfx
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide +
 					"$BottomText*ACTIVE SET 0 \0", print_writers);
 			break;
-		case "F7": case "F11": case "Control_s": case "Control_f":
+		case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide +
 					"$TopText*ACTIVE SET 1 \0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide +
@@ -14280,6 +14444,9 @@ public class LowerThirdGfx
 			}else if(lowerThird.getSubTitle().equalsIgnoreCase("THIS SEASON")){
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
 						"DP WORLD ILT20", "", null, 0, foreignLanguageDataList);
+			}else if(lowerThird.getSubTitle().equalsIgnoreCase("THIS_MATCH")){
+				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
+						"", "", null, 0, foreignLanguageDataList);
 			}
 			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide + 
 					"$TopText$English$txt_Text*GEOM*TEXT SET ", config, Constants.TG20, print_writers, foreignLanguageData);
@@ -14287,12 +14454,17 @@ public class LowerThirdGfx
 			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InfoGrp$DataAll$Side" + whichSide +
 					"$BottomText$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.TG20, print_writers, foreignLanguageOmo);
 			
+			System.out.println(lowerThird.getSubTitle());
+			
 			if(lowerThird.getSubTitle().equalsIgnoreCase("ILT20_SEASON_4")){
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
 						"SEASON 4", "", null, 0, foreignLanguageDataList);
 			}else if(lowerThird.getSubTitle().equalsIgnoreCase("THIS SEASON")){
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
 						"SEASON 5", "", null, 0, foreignLanguageDataList);
+			}else if(lowerThird.getSubTitle().equalsIgnoreCase("THIS MATCH")){
+				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
+						"THIS MATCH", "", null, 0, foreignLanguageDataList);
 			}else {
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, 
 						"CAREER", "", null, 0, foreignLanguageDataList);
@@ -14819,7 +14991,7 @@ public class LowerThirdGfx
 				}
 			}
 			break;
-		case "F5": case "F9": case "Shift_F5": case "Shift_F9": case "Alt_F12": case "F7": case "F11": case "Control_s": case "Control_f":
+		case "F5": case "F9": case "Shift_F5": case "Shift_F9": case "Alt_F12": case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$SublineGrp$Rows$Side" + whichSide +
 					"$select_Subline$2$Title*ACTIVE SET 0 \0", print_writers);
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$SublineGrp$Rows$Side" + whichSide +

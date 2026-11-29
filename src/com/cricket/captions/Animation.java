@@ -171,7 +171,7 @@ public class Animation
 		case Constants.TRI_SERIES:  case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.ILT20:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12":
-			case "Alt_1": case "Alt_2": case "Alt_3": case "Alt_4": case "Alt_5": case "Alt_6": 
+			case "Alt_1": case "Alt_2": case "Alt_3": case "Alt_4": case "Alt_5": case "Alt_6": case "Control_2":
 			case "Alt_7": case "Alt_8": case "Alt_e":
 				return Constants.INFO_BAR;
 			case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Control_Shift_R": case "Control_Shift_U": case "Control_Shift_V":
@@ -774,7 +774,7 @@ public class Animation
 //			}
 			break;
 			
-		case "F7": case "F11": case "Control_s": case "Control_f":
+		case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 			if(this.infobar.isInfobar_on_screen() == true) {
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$Position_ScoreBug*"
 					+ "TRANSFORMATION*POSITION*X SET 420.0 \0",print_writers);
@@ -6105,7 +6105,7 @@ public class Animation
 //				this.whichGraphicOnScreen = "";
 				break;
 				
-			case "F7": case "F11": case "Control_s": case "Control_f":
+			case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$In_Out", "CONTINUE");
 				
 				if(infobar.getInfobar_status() != null) {
@@ -6122,7 +6122,7 @@ public class Animation
 				break;
 				
 			case "F5": case "F9": case "Control_a": case "Control_F5": case "Control_F9": case "d": case "e": case "Control_h": case "Alt_Shift_F3":
-			case "u": case "Shift_F3": case "Shift_F5": case "Shift_F9": case "Alt_F12": case "Control_F3": case "Alt_Shift_F12": case "Control_Shift_Q":
+			case "u": case "Shift_F3": case "Shift_F5": case "Shift_F9": case "Alt_F12": case "Control_F3": case "Alt_Shift_F12": case "Control_Shift_Q":	
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$In_Out", "CONTINUE");
 				
 				if(infobar.getInfobar_status() != null) {
@@ -6413,7 +6413,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_LT_NameSuper$Change", "START");
 				break;
 				
-			case "F7": case "F11": case "Control_s": case "Control_f":
+			case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$Base", "START");
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$Title", "START");
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$TitleInfo", "START");
@@ -7998,7 +7998,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_LT_NameSuper$Change", "SHOW 0.0");
 				break;
 				
-			case "F7": case "F11": case "Control_s": case "Control_f":
+			case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$Base", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$Title", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_LowerThird$Change$TitleInfo", "SHOW 0.0");
@@ -11156,7 +11156,7 @@ public class Animation
 									+ "TRANSFORMATION*POSITION*X SET 0.0 \0",print_writer);
 						}
 						break;
-					case "F7": case "F11": case "Control_s": case "Control_f":
+					case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 						if(this.infobar.isInfobar_on_screen() == true) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$Position_ScoreBug*"
 								+ "TRANSFORMATION*POSITION*X SET 340.0 \0",print_writer);
@@ -11217,7 +11217,7 @@ public class Animation
 					case "Shift_I":
 						previewCommand = "anim_InfoBar$Push 1.000 anim_LT_Impact_Sub$In_Out$In 1.780";
 						break;
-					case "F7": case "F11": case "Control_s": case "Control_f":
+					case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 						previewCommand = "anim_InfoBar$Push 1.000 anim_LowerThird$In_Out$Essentials$In 1.780 anim_LowerThird$In_Out$Base$In 1.300 "
 								+ "anim_LowerThird$In_Out$Title$In 1.600 anim_LowerThird$In_Out$Info$In 1.500 anim_LowerThird$In_Out$Subline$In 1.500 "
 								+ "anim_LowerThird$Dynamic_ForSubLine 0.500 anim_LowerThird$ChangeForLeftInfo 0.500";
@@ -11430,7 +11430,7 @@ public class Animation
 						previewCommand = "anim_InfoBar$Push 1.000 anim_LT_NameSuper$Change 0.500 anim_LT_NameSuper$Change$Base 0.500 "
 								+ "anim_LT_NameSuper$Change$Title 0.500 anim_LT_NameSuper$Change$SubLine 0.500";
 						break;
-					case "F7": case "F11": case "Control_s": case "Control_f":
+					case "F7": case "F11": case "Control_s": case "Control_f": case "l":
 						previewCommand = "anim_InfoBar$Push 1.000 anim_LowerThird$Change$Base 0.500 anim_LowerThird$Change$Title 0.500 "
 								+ "anim_LowerThird$Change$TitleInfo 0.500 anim_LowerThird$Change$Info 0.500 anim_LowerThird$Change$SubLine 0.500 "
 								+ "anim_LowerThird$Dynamic_ForSubLine 0.500";

@@ -1925,6 +1925,12 @@ function addItemsToList(whatToProcess,dataToProcess)
 					select.appendChild(option);
 					
 					switch(whatToProcess){
+					case "Control_2":
+						option = document.createElement('option');
+						option.value = 'THIS_SERIES';
+						option.text = 'THIS SERIES';
+						select.appendChild(option);
+						break;						
 					case "Alt_3":
 						option = document.createElement('option');
 						option.value = 'THIS_SERIES';
@@ -2770,9 +2776,11 @@ function addItemsToList(whatToProcess,dataToProcess)
 		                if (inn.inningNumber === 1) {
 		                    addOption('TOSS', 'Toss');
 		                    addOption('CRR', 'Run Rate');
+							addOption('SUPER_OVER', 'Super Over');
 		                } else {
 		                    addOption('TARGET', 'Target');
 		                    addOption('RRR', 'Required Rate');
+							addOption('SUPER_OVER', 'Super Over');
 		                }
 		            }
 		        };
@@ -2789,7 +2797,6 @@ function addItemsToList(whatToProcess,dataToProcess)
 		        } else {
 		            // Limited overs extras
 		            if($('#selected_broadcaster').val().toUpperCase() == 'BCCI'){
-			            addOption('SUPER_OVER', 'Super Over');
 			            addOption('EXTRAS', 'Extras');
 					}else{
 						//addOption('TEAMNAME', 'TeamName');
@@ -5530,6 +5537,37 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.name = select.id;
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
+			case 'ILT20':
+				option = document.createElement('option');
+				option.value = 'THIS_MATCH';
+				option.text = 'THIS MATCH';
+				select.appendChild(option);
+				
+				option = document.createElement('option');
+				option.value = 'THIS SEASON';
+				option.text = 'THIS SEASON';
+				select.appendChild(option);
+			
+				option = document.createElement('option');
+				option.value = 'ILT20_CAREER';
+				option.text = 'ILT20 CAREER';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'DT20';
+				option.text = 'T20';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'ILT20_SEASON_4';
+				option.text = 'ILT20 SEASON 4';
+				select.appendChild(option);
+
+				option = document.createElement('option');
+				option.value = 'IT20';
+				option.text = 'IT20';
+				select.appendChild(option);
+				break;
 			case 'AFG_SERIES': case 'TEST_T20':
 				const matchType = session_match.setup.matchType;
 

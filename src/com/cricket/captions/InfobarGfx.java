@@ -1722,6 +1722,8 @@ public class InfobarGfx
 					+ WhichSubSide + "$txt_SubTitle*GEOM*TEXT SET " + Ident_Line2 + "\0", print_writers);
 			break;
 		case Constants.ILT20:
+			String englishEquation = "";
+			
 			switch (infobar.getInfobar_ident_section()) {
 			case "SUPEROVER":
 				Ident_Line1 = matchAllData.getSetup().getMatchIdent();
@@ -1752,36 +1754,24 @@ public class InfobarGfx
 				Ident_Line2 = CricketFunctions.generateTossResult(matchAllData, CricketUtil.FULL, CricketUtil.FIELD, CricketUtil.FULL,
 						CricketUtil.CHOSE).toUpperCase().split("&")[1];
 				
-				// === IDENT LINE 1 (Top Part) - Merged: "INDIA" + "WON THE TOSS" ===
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$TopInfo$Side" + WhichSide + 
 						"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 
-				// Step 1: Start a new list with index=1 (first item, resets the list)
-				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata,Ident_Line1.split("WON")[0].trim(),   // e.g. "INDIA"
-				    "", null, 1, // index=1 → resets list, adds at position 0
-				    foreignLanguageDataList);
+				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata,Ident_Line1.split("WON")[0].trim(),
+				    "", null, 1,foreignLanguageDataList);
+				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "WON " + Ident_Line1.split("WON")[1].trim(), 
+				    "", null, 2, foreignLanguageDataList);
 
-				// Step 2: Add second part at index=2 (appends to list at position 1)
-				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,
-				    "WON " + Ident_Line1.split("WON")[1].trim(),  // e.g. "WON THE TOSS"
-				    "", null, 2,  // index=2 → adds at position 1
-				    foreignLanguageDataList);
-
-				// Step 3: Merge both into a single ForeignLanguageData object
 				foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 
-				// Step 4: Write merged Line1 to viz
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$TopInfo$Side" + WhichSide + "$English$txt_Info"
 						+ "*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
-
-				// === IDENT LINE 2 (Bottom Part) - Single lookup, no merge needed ===
 
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$select_Language"
 						+ "*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
 
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,Ident_Line2.trim(),
-				    "", null,0,  // index=0 → single item, no merge needed
-				    foreignLanguageDataList);
+				    "", null,0,foreignLanguageDataList);
 
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$English$txt_Info"
 						+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
@@ -1813,48 +1803,23 @@ public class InfobarGfx
 				
 				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, inning.getBatting_team().getTeamName1(), "", 
 						null, 0, foreignLanguageDataList);
-				
-//				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"TO WIN", "", null, 1,foreignLanguageDataList);
-//				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata," - ", "", null, 2,foreignLanguageDataList);
-//				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, inning.getBatting_team().getTeamName1(), "", null, 
-//						3,foreignLanguageDataList);
-//				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"NEED", "", null, 4,foreignLanguageDataList);
-//				
-//				foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$TopInfo$Side" + WhichSide + "$English$txt_Info"
 						+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 				
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$select_Language"
 						+ "*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
 				
-				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER) && matchAllData.getSetup().getMaxOvers() == 1) {
-					String englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getTargetRuns()) + " RUNS TO WIN FROM " + String.valueOf((matchAllData.getSetup().getMaxOvers()*6)) + " BALLS";
+				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+					englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetRuns()) + " RUNS TO WIN SUPER OVER";
 					
 					insertTxt = new ArrayList<String>(); 
-					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()));
-					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
-					
-					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUNS TO WIN FROM " 
-							+ "BALLS", 
+					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetRuns()));
+					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUNS TO WIN SUPER OVER", 
 							"", insertTxt, 1, foreignLanguageDataList);
-					
 					foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
-					
-					//---------------------------------
-					
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-//							getTargetRuns()), "", null, 1,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUNS", "", null, 2,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"OFF", "", null, 3,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf((matchAllData.getSetup().getMaxOvers()*6)), 
-//							"", null, 4,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"BALLS", "", null, 5,foreignLanguageDataList);
 				}else {
-					
-					String englishEquation2 = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getTargetRuns()) + " RUNS TO WIN FROM " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-									getTargetOvers()) + " OVERS";
+					englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetRuns()) + " RUNS TO WIN FROM " 
+							+ String.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetOvers()) + " OVERS";
 					
 					insertTxt = new ArrayList<String>(); 
 					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getTargetOvers()));
@@ -1863,22 +1828,9 @@ public class InfobarGfx
 					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUNS TO WIN FROM OVERS", 
 							"", insertTxt, 1, foreignLanguageDataList);
 					
-					foreignLanguageData.add(new ForeignLanguageData(englishEquation2, dataList.get(0).getHindiText(), "", ""));
+					foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
 					
-					//-------------------------------
-					
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-//							getTargetRuns()), "", null, 1,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUNS", "", null, 2,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"OFF", "", null, 3,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-//							getTargetOvers()), "", null, 4,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"OVERS", "", null, 5,foreignLanguageDataList);
-//					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, (matchAllData.getSetup().getTargetType() != null && 
-//							!matchAllData.getSetup().getTargetType().isEmpty() ? "("+ matchAllData.getSetup().getTargetType().toUpperCase()+")":""), "", null, 6,foreignLanguageDataList);
 				}
-				
-//				foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$English$txt_Info"
 						+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 				break;
@@ -1895,21 +1847,32 @@ public class InfobarGfx
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$select_Language"
 						+ "*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
 				
-				String englishEquation = "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + " RUN" 
-						+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
-						+ CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" 
-						+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
-				
-				insertTxt = new ArrayList<String>(); 
-				insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()));
-				insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
-				
-				List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUN" 
-						+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
-						+ "BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
-						"", insertTxt, 1, foreignLanguageDataList);
-				
-				foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+					englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + " RUNS TO WIN SUPER OVER";
+					
+					insertTxt = new ArrayList<String>(); 
+					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
+					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUNS TO WIN SUPER OVER", 
+							"", insertTxt, 1, foreignLanguageDataList);
+					foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+				}else {
+					englishEquation = "NEED " + CricketFunctions.GetTargetData(matchAllData).getRemaningRuns() + " RUN" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
+							+ CricketFunctions.GetTargetData(matchAllData).getRemaningBall() + " BALL" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
+					
+					insertTxt = new ArrayList<String>(); 
+					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()));
+					insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
+					
+					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUN" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
+							+ "BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
+							"", insertTxt, 1, foreignLanguageDataList);
+					
+					foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+					
+				}
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Ident$InfoGrp$BottomInfo$Side" + WhichSide + "$English$txt_Info"
 						+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 				break;
@@ -12398,7 +12361,6 @@ public class InfobarGfx
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide 
 								+ "$Select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
 						
-						
 						if(inning.getBowling_team().getTeamName4().equalsIgnoreCase("GG") || 
 								inning.getBowling_team().getTeamName4().equalsIgnoreCase("SW")) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide + "$At_This_Stage$TopText$img_Text1"
@@ -12413,8 +12375,6 @@ public class InfobarGfx
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide + "$At_This_Stage$BottomText$Details_Grp$"
 									+ "img_Text1*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT1 + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
 						}
-						
-						
 						
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide + "$At_This_Stage$Figures_Grp$"
 								+ "img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + inning.getBowling_team().getTeamBadge() + "\0", print_writers);
@@ -12521,13 +12481,6 @@ public class InfobarGfx
 						foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, inning.getBatting_team().getTeamName1(), "", 
 								null, 0, foreignLanguageDataList);
 						
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"TO WIN", "", null, 1,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata," - ", "", null, 2,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, inning.getBatting_team().getTeamName1(), "", null, 
-//								3,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"NEED", "", null, 4,foreignLanguageDataList);
-//						
-//						foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 						CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide + "$Free_Text$TopText$"
 								+ "English$txt_Head*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 						
@@ -12535,44 +12488,36 @@ public class InfobarGfx
 								+ "select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 						
 						
-						//--------------------------
-						
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.
-//								GetTargetData(matchAllData).getRemaningBall()), "", null, 1,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"BALL" + 
-//								CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), "", null, 2,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.
-//								GetTargetData(matchAllData).getRemaningRuns()), "", null, 3,foreignLanguageDataList);
-//						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUN" 
-//								+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase(), "", null, 4,foreignLanguageDataList);
-//						
-//						String equationEnglish = String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + " RUN" + CricketFunctions.Plural(CricketFunctions.
-//								GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " OFF " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) 
-//								+ " BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase() 
-//								+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty() ? " (" 
-//								+ matchAllData.getSetup().getTargetType().toUpperCase() + ")" : "");
-//						
-//						foreignLanguageData.clear();
-//						foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
-//						foreignLanguageData.get(0).setEnglishText(equationEnglish);
-						
-						//----------------------------
-						
-						String englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + " RUN" 
-								+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
-								+ String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + " BALL" 
-								+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
-						
-						insertTxt = new ArrayList<String>(); 
-						insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()));
-						insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
-						
-						List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUN" 
-								+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM BALL" + 
-								CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
-								"", insertTxt, 1, foreignLanguageDataList);
-						
-						foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+						String englishEquation ="";
+						if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
+							englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + " RUN" 
+									+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN SUPER OVER";
+							
+							insertTxt = new ArrayList<String>(); 
+							insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
+							
+							List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUN" 
+									+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN SUPER OVER", 
+									"", insertTxt, 1, foreignLanguageDataList);
+							
+							foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+						}else {
+							englishEquation = "NEED " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + " RUN" 
+									+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM " 
+									+ String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + " BALL" 
+									+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
+							
+							insertTxt = new ArrayList<String>(); 
+							insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()));
+							insertTxt.add(String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()));
+							
+							List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "NEED RUN" 
+									+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " TO WIN FROM BALL" + 
+									CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
+									"", insertTxt, 1, foreignLanguageDataList);
+							
+							foreignLanguageData.add(new ForeignLanguageData(englishEquation, dataList.get(0).getHindiText(), "", ""));
+						}
 						
 						CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$AllSections$Section3$Side" + WhichSide + "$Free_Text$BottomText$"
 								+ "English$txt_Head*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
@@ -18993,7 +18938,7 @@ public class InfobarGfx
 					}
 					
 					break;
-				case "BAT_PP": case "BALL_PP":
+				case "BAT_PP": case "BALL_PP": case "BAT_BALL_PP":
 					
 					int k =0;
 					String best = "-";
@@ -19178,19 +19123,19 @@ public class InfobarGfx
 					switch(config.getBroadcaster()) {
 					case Constants.ILT20:
 						if(WhichProfile.equalsIgnoreCase("THIS_SERIES")) {
-							String[] TitleData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP")
-								    ? new String[] {"MATCHES", "RUNS", "50s / 100s", "STRIKE RATE"}
-								    : new String[] {"MATCHES", "WICKETS", "3WI / 5WI", "ECONOMY"};
+							String[] TitleData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP") ? new String[] {"MATCHES", "RUNS", "50s / 100s", "STRIKE RATE"}
+								    : infobar.getSectionAnalytics().equalsIgnoreCase("BAT_BALL_PP") ? new String[] {"MATCHES", "RUNS", "WICKETS", "ECONOMY"}
+									: new String[] {"MATCHES", "WICKETS", "3WI / 5WI", "ECONOMY"};
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$PlayerCareer$Stat_4"
 									+ "*ACTIVE SET 1\0",print_writers);
 
-							String[] StatData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP")
-							    ? new String[] {String.valueOf(tournament.getMatches()),String.valueOf(tournament.getRuns()),
-							    tournament.getFifty() + " / " + tournament.getHundreds(),CricketFunctions.generateStrikeRate(tournament.getRuns(), 
-							    	tournament.getBallsFaced(), 0)}: new String[] {String.valueOf(tournament.getMatches()),
-							        String.valueOf(tournament.getWickets()),tournament.getThreeWicketHaul() + " / " + tournament.getFiveWicketHaul(),
-							        CricketFunctions.getEconomy(tournament.getRunsConceded(), tournament.getBallsBowled(), 2, slashOrDash)};
+							String[] StatData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP") ? new String[] {String.valueOf(tournament.getMatches()),String.valueOf(tournament.getRuns()),
+							    tournament.getFifty() + " / " + tournament.getHundreds(),CricketFunctions.generateStrikeRate(tournament.getRuns(), tournament.getBallsFaced(), 0)}
+								: infobar.getSectionAnalytics().equalsIgnoreCase("BAT_BALL_PP") ? new String[] {String.valueOf(stat.getMatches()),String.valueOf(stat.getRuns()), 
+								String.valueOf(stat.getWickets()), CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(), 2, slashOrDash)}	
+								: new String[] {String.valueOf(tournament.getMatches()),String.valueOf(tournament.getWickets()),tournament.getThreeWicketHaul() + " / " + 
+								tournament.getFiveWicketHaul(), CricketFunctions.getEconomy(tournament.getRunsConceded(), tournament.getBallsBowled(), 2, slashOrDash)};
 
 								// Now loop properly through both arrays
 								for (int i = 0; i < TitleData.length; i++) {
@@ -19256,15 +19201,15 @@ public class InfobarGfx
 							}
 
 						}else {
-							String[] TitleData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP")
-								    ? new String[] {"MATCHES", "RUNS", "50s / 100s", "STRIKE RATE"}
-								    : new String[] {"MATCHES", "WICKETS", "3WI / 5WI", "ECONOMY"};
+							String[] TitleData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP") ? new String[] {"MATCHES", "RUNS", "50s / 100s", "STRIKE RATE"}
+								    : infobar.getSectionAnalytics().equalsIgnoreCase("BAT_BALL_PP") ? new String[] {"MATCHES", "RUNS", "WICKETS", "ECONOMY"} 
+									: new String[] {"MATCHES", "WICKETS", "3WI / 5WI", "ECONOMY"};
 
-							String[] StatData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP")
-							    ? new String[] {String.valueOf(stat.getMatches()),String.valueOf(stat.getRuns()),
+							String[] StatData = infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP") ? new String[] {String.valueOf(stat.getMatches()),String.valueOf(stat.getRuns()),
 							        stat.getFifties() + " / " + stat.getHundreds(),CricketFunctions.generateStrikeRate(stat.getRuns(), stat.getBallsFaced(), 0)}
-									: new String[] {String.valueOf(stat.getMatches()),
-							        String.valueOf(stat.getWickets()),stat.getPlus3() + " / " + stat.getPlus5(),
+									: infobar.getSectionAnalytics().equalsIgnoreCase("BAT_BALL_PP") ? new String[] {String.valueOf(stat.getMatches()),String.valueOf(stat.getRuns()),
+									String.valueOf(stat.getWickets()), CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(), 2, slashOrDash)}
+									: new String[] {String.valueOf(stat.getMatches()),String.valueOf(stat.getWickets()),stat.getPlus3() + " / " + stat.getPlus5(),
 							        CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(), 2, slashOrDash)};
 							
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$PlayerCareer$Stat_4"
@@ -20041,82 +19986,81 @@ public class InfobarGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide 
 							+ "$Select_DataType*FUNCTION*Omo*vis_con SET 3\0", print_writers);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$Stat_1$"
+							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$Stat_2$"
+							+ "txt_Balls*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$Stat_1$"
+							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$Stat_2$"
+							+ "txt_Balls*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
+					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
 							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getRemaningRuns()), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-							+ "$English$Stat_1$txt_Runs*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getRemaningBall()), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-							+ "$English$Stat_2$txt_Balls*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					String englishEquationSmall = "";
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUN" + CricketFunctions.Plural(CricketFunctions.
-							GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM", "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-							+ "$English$txt_Title*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					englishEquationSmall = "RUN" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM | BALL" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
+					List<ForeignLanguageData> dataList1 = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUN" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM | " 
+							+ "BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
+							"", null, 1, foreignLanguageDataList);
 					
-//					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
-//					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-//							+ "$English$txt_Title*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					String[] text2 = englishEquationSmall.trim().split("\\|");
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BALL" + CricketFunctions.Plural(CricketFunctions.
-							GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-							+ "$English$txt_Title2*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$txt_Title*GEOM*TEXT SET " 
+							+ text2[0].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$txt_Title2*GEOM*TEXT SET " 
+							+ text2[1].trim() + "\0", print_writers);
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, (matchAllData.getSetup().getTargetType() != null 
-							&& !matchAllData.getSetup().getTargetType().isEmpty() ? "(" + matchAllData.getSetup().getTargetType().toUpperCase() + ")" :""), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line"
-							+ "$English$txt_DLS*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
-					
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Bottom_Line"
-							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "REQUIRED RUN RATE", "", null, 1,foreignLanguageDataList);
-					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, ": ", "", null, 2, foreignLanguageDataList);
-					foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, CricketFunctions.generateRunRate(CricketFunctions.
-							GetTargetData(matchAllData).getRemaningRuns(), 0, CricketFunctions.GetTargetData(matchAllData).getRemaningBall(), 2, matchAllData), "", null, 3, foreignLanguageDataList);
-					foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Bottom_Line$English$"
-							+ "txt_Title*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
-					
+					String[] text3 = dataList1.get(0).getHindiText().trim().split("\\|");
+
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$txt_Title*GEOM*TEXT SET " 
+							+ text3[0].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$txt_Title2*GEOM*TEXT SET " 
+							+ text3[1].trim() + "\0", print_writers);
 					break;
 				case "BIG_EQUATION":
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide 
 							+ "$Select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$Stat_1$"
+							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$Stat_2$"
+							+ "txt_Balls*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$Stat_1$"
+							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$Stat_2$"
+							+ "txt_Balls*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
+					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
 							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getRemaningRuns()), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$Stat_1$txt_Runs*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(CricketFunctions.GetTargetData(matchAllData).
-							getRemaningBall()), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$Stat_2$txt_Balls*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					String englishEquation = "";
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUN" + CricketFunctions.Plural(CricketFunctions.
-							GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM", "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$txt_Title*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					englishEquation = "RUN" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM | BALL" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase();
+					List<ForeignLanguageData> dataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RUN" 
+							+ CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()).toUpperCase() + " NEEDED FROM | " 
+							+ "BALL" + CricketFunctions.Plural(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), 
+							"", null, 1, foreignLanguageDataList);
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$Title$txt_Title*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					String[] text1 = englishEquation.trim().split("\\|");
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BALL" + CricketFunctions.Plural(CricketFunctions.
-							GetTargetData(matchAllData).getRemaningBall()).toUpperCase(), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$txt_Title2*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$txt_Title*GEOM*TEXT SET " 
+							+ text1[0].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$txt_Title2*GEOM*TEXT SET " 
+							+ text1[1].trim() + "\0", print_writers);
 					
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, (matchAllData.getSetup().getTargetType() != null 
-							&& !matchAllData.getSetup().getTargetType().isEmpty() ? "(" + matchAllData.getSetup().getTargetType().toUpperCase() + ")":""), "", null, 0, foreignLanguageDataList);
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$English$txt_DLS*GEOM*TEXT SET ",config, Constants.ILT20, print_writers, foreignLanguageData);
+					String[] text = dataList.get(0).getHindiText().trim().split("\\|");
+
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$txt_Title*GEOM*TEXT SET " 
+							+ text[0].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$txt_Title2*GEOM*TEXT SET " 
+							+ text[1].trim() + "\0", print_writers);
 					
 					break;
 				case "BATSMANTIMELINE": case "BOWLERTIMELINE":
@@ -22718,6 +22662,11 @@ public class InfobarGfx
 				case "THIS_SERIES":
 					statsData.add("MATCHES," + tourment.getMatches());
 					switch ((whatToProcess.contains(",") ? whatToProcess.split(",")[0] : whatToProcess)) {
+					case "Control_2":
+						statsData.add("RUNS," + tourment.getRuns());
+						statsData.add("WICKETS," + tourment.getWickets());
+						statsData.add("ECONOMY," + CricketFunctions.getEconomy(tourment.getRunsConceded(), tourment.getBallsBowled(), 2, slashOrDash));
+						break;
 					case "Alt_3":
 						statsData.add("RUNS," + tourment.getRuns());
 						statsData.add("50s / 100s,"+tourment.getFifty() + " / " + tourment.getHundreds());
@@ -22735,6 +22684,11 @@ public class InfobarGfx
 				default:
 					statsData.add("MATCHES," + stat.getMatches());
 					switch ((whatToProcess.contains(",") ? whatToProcess.split(",")[0] : whatToProcess)) {
+					case "Control_2":
+						statsData.add("RUNS," + stat.getRuns());
+						statsData.add("WICKETS," + stat.getWickets());
+						statsData.add("ECONOMY," + CricketFunctions.getEconomy(stat.getRunsConceded(), stat.getBallsBowled(), 2, slashOrDash));
+						break;
 					case "Alt_3":
 						statsData.add("RUNS," + stat.getRuns());
 						statsData.add("50s / 100s,"+stat.getFifties() + " / " + stat.getHundreds());

@@ -13,7 +13,9 @@ import java.time.Month;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -27,6 +29,8 @@ import com.cricket.model.BattingCard;
 import com.cricket.model.BestStats;
 import com.cricket.model.BowlingCard;
 import com.cricket.model.Configuration;
+import com.cricket.model.Event;
+import com.cricket.model.EventFile;
 import com.cricket.model.FallOfWicket;
 import com.cricket.model.Fixture;
 import com.cricket.model.ForeignLanguageData;
@@ -5052,6 +5056,11 @@ public class ALL_FF
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$BG$BaseAll$img_Base3*TEXTURE*IMAGE SET " 
 						+ Constants.ILT20_BASE3 + team.getTeamBadge() + "\0", print_writers);
 				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$Header$img_Text1"
+						+ "*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$SubHeader$img_Text1"
+						+ "*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT1 + team.getTeamBadge() + "\0", print_writers);
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$LeftPanel_Sponsor$"
 						+ "Side1$select_Sponsor*FUNCTION*Omo*vis_con SET 1\0", print_writers);
 				
@@ -5063,12 +5072,24 @@ public class ALL_FF
 				
 			  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 			  	
+			  	String Toss = CricketFunctions.generateTossResult(matchAllData, CricketUtil.FULL, CricketUtil.FIELD, CricketUtil.FULL,
+						CricketUtil.CHOSE).toUpperCase();
+			  	
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$Header$img_Text1$"
+						+ "English$txt_Header*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+				
+				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$SubHeader$Select_Language"
+						+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, Toss.split("WON")[0].trim(), "", null, 1,foreignLanguageDataList);
+				foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "WON " + Toss.split("WON")[1].trim(), "", null, 2, foreignLanguageDataList);
+				
+			  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
+			  	
+				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$Glass_Left$SubHeader$img_Text1$"
 						+ "English$txt_Header*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_LineUpImage$All$Side" + WhichSide + "$LeftPanelAll$LogoAll$LogoGrp$Side1$img_Logo"
 						+ "*TEXTURE*IMAGE SET " + Constants.ILT20_LOGO + team.getTeamBadge() + "\0", print_writers);
-				
 				break;
 				
 			case "F1": case "F2": case "F4": case "Control_F10": case "Shift_K": case "Control_Shift_F1": case "Control_Shift_F2":
@@ -7731,10 +7752,41 @@ public class ALL_FF
 			}
 			rowId = 0;
 			
-			//battingCardList = updateBattingCards(inning, CricketFunctions.getListOfImpact(matchAllData.getEventFile().getEvents(), WhichInning));
-			
 			Collections.sort(inning.getBattingCard());
-			for (BattingCard bc : inning.getBattingCard()) {
+			
+			List<BattingCard> battingCardList = new ArrayList<>(inning.getBattingCard());
+			Map<Integer, Player> playerMap = new HashMap<>();
+			battingCardList.forEach(bc -> playerMap.put(bc.getPlayerId(), bc.getPlayer()));
+
+			for (Event e : matchAllData.getEventFile().getEvents()) {
+			    BattingCard outCard = e.getEventBattingCard();   // card of impact OUT player
+
+			    if (!"LOG_IMPACT".equals(e.getEventType()) || outCard == null
+			            || outCard.getPlayer().getTeamId() != inning.getBattingTeamId()) continue;
+
+			    int impactIn  = e.getEventBatterNo();
+			    int impactOut = e.getEventOtherBatterNo();
+
+			    if (!playerMap.containsKey(impactIn)) {          // impact IN
+			        BattingCard inCard = new BattingCard();
+			        player = Players.stream().filter(plyr -> plyr.getPlayerId() == impactOut).findAny().orElse(null);
+			        inCard.getPlayer().setNationality(player.getNationality());
+			        inCard.setPlayerId(impactIn);
+			        inCard.setStatus("STILLTOBAT");
+			        inCard.setBatterPosition(battingCardList.size() + 1);
+			        battingCardList.add(inCard);
+			        playerMap.put(impactIn, inCard.getPlayer()); // null until you set the player
+			    }
+
+			    if (!playerMap.containsKey(impactOut)) {         // impact OUT
+			    	player = Players.stream().filter(plyr -> plyr.getPlayerId() == impactOut).findAny().orElse(null);
+			    	outCard.getPlayer().setNationality(player.getNationality());
+			        battingCardList.add(outCard);
+			        playerMap.put(impactOut, outCard.getPlayer());
+			    }
+			}
+
+			for (BattingCard bc : battingCardList) {
 				rowId++;
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide 
 					+ "$BattingCard$ScaleY$Row" + rowId + "*ACTIVE SET 1\0", print_writers);
@@ -11394,6 +11446,40 @@ public class ALL_FF
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide 
 					+ "$select_GraphicsType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
 			
+			Collections.sort(inning.getBattingCard());
+			
+			List<BattingCard> battingCardList = new ArrayList<>(inning.getBattingCard());
+			Map<Integer, Player> playerMap = new HashMap<>();
+			battingCardList.forEach(bc -> playerMap.put(bc.getPlayerId(), bc.getPlayer()));
+
+			for (Event e : matchAllData.getEventFile().getEvents()) {
+			    BattingCard outCard = e.getEventBattingCard();   // card of impact OUT player
+
+			    if (!"LOG_IMPACT".equals(e.getEventType()) || outCard == null
+			            || outCard.getPlayer().getTeamId() != inning.getBattingTeamId()) continue;
+
+			    int impactIn  = e.getEventBatterNo();
+			    int impactOut = e.getEventOtherBatterNo();
+
+			    if (!playerMap.containsKey(impactIn)) {          // impact IN
+			        BattingCard inCard = new BattingCard();
+			        player = Players.stream().filter(plyr -> plyr.getPlayerId() == impactIn).findAny().orElse(null);
+			        inCard.getPlayer().setNationality(player.getNationality());
+			        inCard.setPlayerId(impactIn);
+			        inCard.setStatus("STILLTOBAT");
+			        inCard.setBatterPosition(battingCardList.size() + 1);
+			        battingCardList.add(inCard);
+			        playerMap.put(impactIn, inCard.getPlayer()); // null until you set the player
+			    }
+
+			    if (!playerMap.containsKey(impactOut)) {         // impact OUT
+			    	player = Players.stream().filter(plyr -> plyr.getPlayerId() == impactOut).findAny().orElse(null);
+			    	outCard.getPlayer().setNationality(player.getNationality());
+			        battingCardList.add(outCard);
+			        playerMap.put(impactOut, outCard.getPlayer());
+			    }
+			}
+			
 			for(int a = 1; a <= inning.getPartnerships().size(); a++){
 				if(inning.getPartnerships().get(a-1).getFirstBatterRuns() > Top_Score) {
 					Top_Score = inning.getPartnerships().get(a-1).getFirstBatterRuns();
@@ -11432,16 +11518,16 @@ public class ALL_FF
 							+ "*FUNCTION*Grid*num_row SET " + inning.getPartnerships().size() + "\0", print_writers);
 				}else {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$ScaleY"
-							+ "*FUNCTION*Grid*num_row SET " + inning.getBattingCard().size() + "\0", print_writers);
+							+ "*FUNCTION*Grid*num_row SET " + battingCardList.size() + "\0", print_writers);
 				}
 				
-				if(inning.getBattingCard().size() == 11) {
+				if(battingCardList.size() == 11) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$ScaleY"
 							+ "*FUNCTION*Grid*row_offset SET 72\0", print_writers);
-				}else if(inning.getBattingCard().size() == 12) {
+				}else if(battingCardList.size() == 12) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$ScaleY"
 							+ "*FUNCTION*Grid*row_offset SET 65\0", print_writers);
-				}else if(inning.getBattingCard().size() == 13) {
+				}else if(battingCardList.size() == 13) {
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$ScaleY"
 							+ "*FUNCTION*Grid*row_offset SET 63\0", print_writers);
 				}else {
@@ -11554,8 +11640,8 @@ public class ALL_FF
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$Row" + rowId + 
 						"$Title$English$txt_Title*GEOM*TEXT SET ", config, Constants.TG20, print_writers, foreignLanguageData);
 			}else {
-				for (BattingCard bc : inning.getBattingCard()) {
-					if(rowId < inning.getBattingCard().size()) {
+				for (BattingCard bc : battingCardList) {
+					if(rowId < battingCardList.size()) {
 						if(rowId == inning.getPartnerships().size()) {
 							rowId = rowId + 1;
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$RightPanel$Side" + WhichSide + "$PatternshipList$Row" + rowId + 

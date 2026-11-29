@@ -156,6 +156,9 @@ public class Caption
 				case Constants.TEST_T20:
 					this_fullFramesGfx.this_ALL_FF.whosewon = whatToProcess.split(",")[2];
 					break;
+				case Constants.ILT20:
+					this_fullFramesGfx.this_ALL_FF.Players = Players;
+					break;
 				}
 				status = this_fullFramesGfx.PopulateScorecardFF(whichSide, whatToProcess.split(",")[0], matchAllData, Integer.valueOf(whatToProcess.split(",")[1]));
 				break;
@@ -239,6 +242,9 @@ public class Caption
 				switch (config.getBroadcaster().toUpperCase()) {
 				case Constants.TEST_T20:
 					this_fullFramesGfx.this_ALL_FF.whosewon = whatToProcess.split(",")[2];
+					break;
+				case Constants.ILT20:
+					this_fullFramesGfx.this_ALL_FF.Players = Players;
 					break;
 				}
 				status = this_fullFramesGfx.populatePartnership(whichSide, whatToProcess.split(",")[0], matchAllData, Integer.valueOf(whatToProcess.split(",")[1]));
@@ -910,6 +916,17 @@ public class Caption
 				case Constants.ILT20:
 					if(this_infobarGfx.infobar.getSectionAnalytics() != null && !this_infobarGfx.infobar.getSectionAnalytics().isEmpty()) {
 						switch(whatToProcess.split(",")[0]) {
+						case "Control_2":
+							if (!this_infobarGfx.infobar.getSectionAnalytics().equalsIgnoreCase("BAT_BALL_PP") ||
+								    this_infobarGfx.PP_Id != Integer.valueOf(whatToProcess.split(",")[2]) ||
+								    !this_infobarGfx.WhichProfile.equalsIgnoreCase(whatToProcess.split(",")[3])) {
+								    
+								    whichSide = 2;
+								} else {
+								    whichSide = 1;
+								}
+								this_infobarGfx.infobar.setSectionAnalytics("BAT_BALL_PP");
+							break;
 						case "Alt_3":
 							if (!this_infobarGfx.infobar.getSectionAnalytics().equalsIgnoreCase("BAT_PP") ||
 							    this_infobarGfx.PP_Id != Integer.valueOf(whatToProcess.split(",")[2]) ||
@@ -942,6 +959,9 @@ public class Caption
 						whichSide = 1;
 						
 						switch(whatToProcess.split(",")[0]) {
+						case "Control_2":
+							this_infobarGfx.infobar.setSectionAnalytics("BAT_BALL_PP");
+					        break;
 						case "Alt_3":
 							this_infobarGfx.infobar.setSectionAnalytics("BAT_PP");
 							break;
@@ -1104,11 +1124,19 @@ public class Caption
 				case Constants.TRI_SERIES:  case Constants.MT20: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.TG20: 
 				case Constants.APLT20: case Constants.AFG_SERIES: case Constants.TEST_T20: case Constants.ILT20:
 					
-//					whichSide = ((this_infobarGfx.infobar.getSectionAnalytics() != null && !this_infobarGfx.infobar.getSectionAnalytics().isEmpty() 
-//		            && !this_infobarGfx.infobar.getSectionAnalytics().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 
-//		            	(this_infobarGfx.infobar.getSectionLtAnalytics() != null && !this_infobarGfx.infobar.getSectionLtAnalytics().isEmpty() 
-//			            && !this_infobarGfx.infobar.getSectionLtAnalytics().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 1);
-					whichSide = ((this_infobarGfx.infobar.getSectionAnalytics() != null && !this_infobarGfx.infobar.getSectionAnalytics().isEmpty()) ? 2 : 1);
+					switch(config.getBroadcaster()) {
+					case Constants.ILT20:
+						whichSide = ((this_infobarGfx.infobar.getSectionAnalytics() != null && !this_infobarGfx.infobar.getSectionAnalytics().isEmpty() 
+							&& !this_infobarGfx.infobar.getSectionAnalytics().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 1);
+						break;
+					default:
+						whichSide = ((this_infobarGfx.infobar.getSectionAnalytics() != null && !this_infobarGfx.infobar.getSectionAnalytics().isEmpty() 
+			            && !this_infobarGfx.infobar.getSectionAnalytics().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 
+			            	(this_infobarGfx.infobar.getSectionLtAnalytics() != null && !this_infobarGfx.infobar.getSectionLtAnalytics().isEmpty() 
+				            && !this_infobarGfx.infobar.getSectionLtAnalytics().equalsIgnoreCase(whatToProcess.split(",")[2])) ? 2 : 1);
+						break;
+					}
+					
 					if(!whatToProcess.split(",")[2].equalsIgnoreCase("BLANK")) {
 						this_infobarGfx.bowlerOnScreen = false;
 						this_infobarGfx.batterOnScreen = false;
