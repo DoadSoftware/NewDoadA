@@ -6304,6 +6304,10 @@ public class LowerThirdGfx
 		
 		switch(config.getBroadcaster()) {
 		case Constants.ILT20:
+			for(int i=1;i<=20;i++) {
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Manhattan$Data$Bar$Position$" + i + "*ACTIVE SET 0\0", print_writers);
+			}
+			
 			for (int j = 1; j < manhattan.size(); j++) {
 				if(manhattan.get(j).getInningNumber() == WhichInning) {
 					if(Integer.valueOf(manhattan.get(j).getOverTotalRuns()) > maxRuns){
@@ -6362,6 +6366,7 @@ public class LowerThirdGfx
 				
 				switch(config.getBroadcaster()) {
 				case Constants.ILT20:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Manhattan$Data$Bar$Position$" + j + "*ACTIVE SET 1\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Manhattan$Data$Bar$Position*FUNCTION*Grid*num_col SET " + j + "\0", print_writers);
 					break;	
 				default:
