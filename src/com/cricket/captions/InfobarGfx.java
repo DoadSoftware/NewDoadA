@@ -20014,6 +20014,9 @@ public class InfobarGfx
 							+ text2[0].trim() + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$txt_Title2*GEOM*TEXT SET " 
 							+ text2[1].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$English$txt_DLS*GEOM*TEXT SET " 
+							+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty() ? matchAllData.getSetup().getTargetType().toUpperCase() : "") 
+							+ "\0", print_writers);
 					
 					String[] text3 = dataList1.get(0).getHindiText().trim().split("\\|");
 
@@ -20021,10 +20024,16 @@ public class InfobarGfx
 							+ text3[0].trim() + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$txt_Title2*GEOM*TEXT SET " 
 							+ text3[1].trim() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Equation$Top_Line$Hindi$txt_DLS*GEOM*TEXT SET " 
+							+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty() ? matchAllData.getSetup().getTargetType().toUpperCase() : "") 
+							+ "\0", print_writers);
 					break;
 				case "BIG_EQUATION":
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide 
 							+ "$Select_DataType*FUNCTION*Omo*vis_con SET 4\0", print_writers);
+					
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
+							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$Stat_1$"
 							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
@@ -20035,9 +20044,6 @@ public class InfobarGfx
 							+ "txt_Runs*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$Stat_2$"
 							+ "txt_Balls*GEOM*TEXT SET " + String.valueOf(CricketFunctions.GetTargetData(matchAllData).getRemaningRuns()) + "\0", print_writers);
-					
-					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line"
-							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 					
 					String englishEquation = "";
 					
@@ -20055,6 +20061,10 @@ public class InfobarGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$txt_Title2*GEOM*TEXT SET " 
 							+ text1[1].trim() + "\0", print_writers);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$English$txt_DLS*GEOM*TEXT SET " 
+							+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty() ? matchAllData.getSetup().getTargetType().toUpperCase() : "") 
+							+ "\0", print_writers);
+					
 					String[] text = dataList.get(0).getHindiText().trim().split("\\|");
 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$txt_Title*GEOM*TEXT SET " 
@@ -20062,6 +20072,9 @@ public class InfobarGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$txt_Title2*GEOM*TEXT SET " 
 							+ text[1].trim() + "\0", print_writers);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$EquationBig$Top_Line$Hindi$txt_DLS*GEOM*TEXT SET " 
+							+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty() ? matchAllData.getSetup().getTargetType().toUpperCase() : "") 
+							+ "\0", print_writers);
 					break;
 				case "BATSMANTIMELINE": case "BOWLERTIMELINE":
 					inning = matchAllData.getMatch().getInning().stream().filter(inn ->inn.getIsCurrentInning().equalsIgnoreCase(CricketUtil.YES)).findAny().orElse(null);

@@ -22541,8 +22541,29 @@ public class ALL_FF
 					            .orElse(null);
 					}
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base1*TEXTURE*IMAGE SET " + Constants.ILT20_BASE1 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base3*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + "EVENT" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base1*TEXTURE*IMAGE SET " + Constants.ILT20_BASE1 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base3*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + "EVENT" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$DataAll"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
-							+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+							+ "$English$FlagGrp*ACTIVE SET 1\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+							+ "$Hindi$FlagGrp*ACTIVE SET 1\0", print_writers);
 					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp" + 
 							"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
@@ -22564,6 +22585,9 @@ public class ALL_FF
 							+ "$txt_Balls*GEOM*TEXT SET " + p.points + "\0", print_writers);
 					
 					if(rowId == 1) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+								+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
 						if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$PlayerImage$img_Player_Shadow*TEXTURE*IMAGE SET "
 									+ Constants.ILT20_LOCAL_PHOTO_PATH + Constants.BLANK + CricketUtil.PNG_EXTENSION + "\0", print_writers);
@@ -22589,6 +22613,9 @@ public class ALL_FF
 									+ "\\\\" + config.getPrimaryIpAddress() + Constants.ILT20_PHOTO_PATH + team.getTeamName4() 
 									+ "\\\\" + Constants.LEFT + "\\\\" + player.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 						}
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+								+ "$Select_High*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 					}
 					
 				}
@@ -22596,7 +22623,7 @@ public class ALL_FF
 			case "RED_BELT": case "BLUE_BELT":
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$TitleGrp" + 
 						"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "MOST VALUABLE", "", null, 0, foreignLanguageDataList);
+				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "DP WORLD ILT20", "", null, 0, foreignLanguageDataList);
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$TitleGrp" +
 						"$English$txt_FirstName*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 				
@@ -22629,14 +22656,46 @@ public class ALL_FF
 					
 					//team = Teams.stream().filter(tm -> tm.getTeamId() == player.getTeamId()).findAny().orElse(null);
 					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base1*TEXTURE*IMAGE SET " + Constants.ILT20_BASE1 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$StartAnimatiom$StartWipe"
+							+ "$img_Base3*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + "EVENT" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base1*TEXTURE*IMAGE SET " + Constants.ILT20_BASE1 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$Animations$OutAnimation$StartWipe"
+							+ "$img_Base3*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + "EVENT" + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$DataAll"
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
-							+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+							+ "$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
 					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp" + 
 							"$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
 					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, player.getFull_name(), "", null, 0, foreignLanguageDataList);
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp" +
 							"$English$NameGrp$txt_FirstName*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					
+					switch(WhichBelt.toUpperCase()) {
+					case "BLUE_BELT":
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+								+ "$English$FlagGrp*ACTIVE SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+								+ "$Hindi$FlagGrp*ACTIVE SET 0\0", print_writers);
+						break;
+					case "RED_BELT":
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+								+ "$English$FlagGrp*ACTIVE SET 1\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
+								+ "$Hindi$FlagGrp*ACTIVE SET 1\0", print_writers);
+						break;
+					}
 					
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Name_grp"
@@ -22653,6 +22712,9 @@ public class ALL_FF
 							+ "$txt_Balls*GEOM*TEXT SET " + p.totalPoints + "\0", print_writers);
 					
 					if(rowId == 1) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+								+ "$Select_High*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						
 						if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$PlayerImage$img_Player_Shadow*TEXTURE*IMAGE SET "
 									+ Constants.ILT20_LOCAL_PHOTO_PATH + Constants.BLANK + CricketUtil.PNG_EXTENSION + "\0", print_writers);
@@ -22678,6 +22740,9 @@ public class ALL_FF
 									+ "\\\\" + config.getPrimaryIpAddress() + Constants.ILT20_PHOTO_PATH + team.getTeamName4() 
 									+ "\\\\" + Constants.LEFT + "\\\\" + player.getPhoto() + CricketUtil.PNG_EXTENSION + "\0", print_writers);
 						}
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard$RightPanel$Main$Row" + rowId + "$Highlight"
+								+ "$Select_High*FUNCTION*Omo*vis_con SET 0\0", print_writers);
 					}
 				}
 				break;	
@@ -25724,6 +25789,7 @@ public class ALL_FF
 		switch (config.getBroadcaster()) {
 		case Constants.ILT20:
 			rowId = 0;
+			String matchNumber = "";
 			
 			switch(whatToProcess) {
 			case "Control_z":
@@ -25807,20 +25873,22 @@ public class ALL_FF
 								+ "$Hindi$FlagGrp$img-Flag*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + top_batsman_beststat.get(i).getPlayer().getNationality() +"\0", print_writers);
 						
 						
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"v" ,"", null, 1,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"vs" ,"", null, 1,foreignLanguageDataList);
 						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, top_batsman_beststat.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
 								"", null, 2,foreignLanguageDataList);
 						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 3,foreignLanguageDataList);
 						
-						if(top_batsman_beststat.get(i).getMatchNumber().contains("MATCH")){
-				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,top_batsman_beststat.get(i).getMatchNumber().split(" ")[0],
+						matchNumber = top_batsman_beststat.get(i).getMatchNumber().replaceAll("0+(\\d+)", "$1");
+						
+						if(matchNumber.contains("MATCH")){
+				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[0],
 				  					"", null, 4,foreignLanguageDataList);
-						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,top_batsman_beststat.get(i).getMatchNumber().split(" ")[1],
+						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[1],
 								    "", null, 5,foreignLanguageDataList);
 						  	
 						  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 					  	}else {
-					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, top_batsman_beststat.get(i).getMatchNumber(), 
+					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, matchNumber, 
 					  					"", null, 4, foreignLanguageDataList);
 					  	}
 						
@@ -25922,20 +25990,22 @@ public class ALL_FF
 								+ "$Hindi$FlagGrp$img-Flag*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + top_bowler_beststats.get(i).getPlayer().getNationality() +"\0", print_writers);
 						
 						
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"v" ,"", null, 1,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"vs" ,"", null, 1,foreignLanguageDataList);
 						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, top_bowler_beststats.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
 								"", null, 2,foreignLanguageDataList);
 						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 3,foreignLanguageDataList);
 						
-						if(top_bowler_beststats.get(i).getMatchNumber().contains("MATCH")){
-				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,top_bowler_beststats.get(i).getMatchNumber().split(" ")[0],
+						matchNumber = top_bowler_beststats.get(i).getMatchNumber().replaceAll("0+(\\d+)", "$1");
+						
+						if(matchNumber.contains("MATCH")){
+				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[0],
 				  					"", null, 4,foreignLanguageDataList);
-						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,top_bowler_beststats.get(i).getMatchNumber().split(" ")[1],
+						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[1],
 								    "", null, 5,foreignLanguageDataList);
 						  	
 						  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 					  	}else {
-					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, top_bowler_beststats.get(i).getMatchNumber(), 
+					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, matchNumber, 
 					  					"", null, 4, foreignLanguageDataList);
 					  	}
 						
