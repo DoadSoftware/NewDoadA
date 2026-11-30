@@ -3856,6 +3856,13 @@ public class InfobarGfx
 //				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Push$Normal$ScoreSection$DataAll$Shrink$txt_TeamLastName"
 //						+ "*GEOM*TEXT SET " + inning.getBatting_team().getTeamName3() + "\0", print_writers);
 				
+				//Big Ticket
+				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$select_Language*FUNCTION*Omo*vis_con SET ", 
+						config, Constants.ILT20, print_writers, foreignLanguageOmo);
+				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "POWERPLAY", "", null, 0, foreignLanguageDataList);
+				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$English$txt_PowerPlay*GEOM*TEXT SET ", 
+						config, Constants.ILT20, print_writers, foreignLanguageData);
+				
 			}
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Push$Normal$ScoreSection$DataAll$ScoreAll$txt_Runs"
