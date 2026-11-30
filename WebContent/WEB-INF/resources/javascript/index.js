@@ -303,7 +303,10 @@ function processUserSelection(whichInput)
 		break;
 	case 'headToHead_file':
 		processCricketProcedures('HEAD_TO_HEAD_FILE');
-		break;			
+		break;
+	case 'missingText_file':
+		processCricketProcedures('MISSING_TEXT_FILE');
+		
 	}	
 }
 
@@ -624,6 +627,9 @@ function processCricketProcedures(whatToProcess,dataToProcess)
 			switch(whatToProcess) {
 			case 'HEAD_TO_HEAD_FILE':
 				alert(data.match.matchFileName + ' H2H FILE IS CREATED');
+				break;
+			case "MISSING_TEXT_FILE":
+				alert(data.match.matchFileName + ' EXCELS FILE READING IS COMPLETE');
 				break;
 			case 'CHANGE-BASE-COLOR':
 				alert(data + ' is selected');

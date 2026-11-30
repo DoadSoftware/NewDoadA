@@ -18,16 +18,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.DataFormatter;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
-import java.io.FileInputStream;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +50,7 @@ import com.cricket.model.BestStats;
 import com.cricket.model.Bugs;
 import com.cricket.model.Commentator;
 import com.cricket.model.Configuration;
+import com.cricket.model.Dictionary;
 import com.cricket.model.DuckWorthLewis;
 import com.cricket.model.EventFile;
 import com.cricket.model.EverestBugs;
@@ -78,9 +74,11 @@ import com.cricket.model.Statistics;
 import com.cricket.model.Team;
 import com.cricket.model.Tournament;
 import com.cricket.model.VariousText;
+import com.cricket.model.Venue;
 import com.cricket.service.CricketService;
 import com.cricket.util.CricketFunctions;
 import com.cricket.util.CricketUtil;
+import com.cricket.containers.MissingTextFinder;
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.core.exc.StreamWriteException;
 import com.fasterxml.jackson.databind.DatabindException;
@@ -404,10 +402,17 @@ public class IndexController
 		        }
 		    }
 		    return objectMapper.writeValueAsString(matchNames).toString();
-		    
+		case "MISSING_TEXT_FILE":
+			try {
+		        addMissingText(session_match.getMatch().getMatchFileName());
+		    } catch (Exception e) {
+		        e.printStackTrace();      // a problem here must not break the existing response
+		    }
+			
+			return objectMapper.writeValueAsString(session_match).toString();
 		case "HEAD_TO_HEAD_FILE":
 			CricketFunctions.exportMatchData(session_match, CricketUtil.CRICKET_DIRECTORY);
-
+			
 			return objectMapper.writeValueAsString(session_match).toString();
 		case "CHANGE-BASE-COLOR":
 			if(whichBase.equalsIgnoreCase("Day")) {
@@ -1735,4 +1740,49 @@ public class IndexController
 	        		+ CricketFunctions.LocalTime().toUpperCase() + "\0", print_writers);
 	    }
 	}
+	public static void addKnown(Set<String> set, String value) {
+	    if (value != null && !value.trim().isEmpty()) {
+	        set.add(MissingTextFinder.norm(value));
+	    }
+	}
+	private void addMissingText(String matchFileName) throws Exception {
+	    // MATCH_07.json -> MATCH_07.xls  (getName() strips any folder part)
+		String baseName = new File(matchFileName.replace(".json", "")).getName();   // e.g. MATCH_13
+		File xls = new File(CricketUtil.EXCELS_DIRECTORY, baseName + ".xls");
+		if (!xls.exists()) xls = new File(CricketUtil.EXCELS_DIRECTORY, baseName + ".xlsx");
+	    File mdb = new File(CricketUtil.CRICKET_DIRECTORY + CricketUtil.DATABASE_DIRECTORY +"CricketTeams.mdb");
+
+	    if (!xls.exists()) {
+	        System.out.println("Excel file not found, skipping missing text: " + xls);
+	        return;
+	    }
+
+	    Set<String> known = new HashSet<>();
+
+	    for (Team t : cricketService.getTeams()) {
+	        addKnown(known, t.getTeamName1());
+	        addKnown(known, t.getTeamName2());
+	        addKnown(known, t.getTeamName3());
+	        addKnown(known, t.getTeamName4());
+	        addKnown(known, t.getTeamBadge());
+	        addKnown(known, t.getCaptains());
+	    }
+	    for (Player p : cricketService.getAllPlayer()) {
+	        addKnown(known, p.getFull_name());
+	        addKnown(known, p.getFirstname());
+	        addKnown(known, p.getSurname());
+	        addKnown(known, p.getTicker_name());
+	        addKnown(known, p.getAbbrv_Name());
+	    }
+	    for (Dictionary d : cricketService.getDictionary()) {
+	        addKnown(known, d.getEnglishSentence());
+	    }
+	    for (Venue v : cricketService.getVenues()) {
+	        addKnown(known, v.getVenueEnglishText());
+	    }
+
+	    List<String> added = MissingTextFinder.findAndPopulateMissingText(xls, known, mdb);
+	    System.out.println(added.size() + " records added to MissingText");
+	}
+
 }

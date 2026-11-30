@@ -8,7 +8,7 @@
 
     <groupId>NewDoadA</groupId>
     <artifactId>NewDoadA</artifactId>
-    <version>1.353</version>
+    <version>1.354</version>
     <packaging>war</packaging>
     <name>NewDoadA</name>
 
@@ -82,7 +82,12 @@
 		    <artifactId>jquery</artifactId>
 		    <version>3.6.0</version>
 		</dependency>
-
+		<!-- Apache POI (read .xls) -->
+		<dependency>
+		    <groupId>org.apache.poi</groupId>
+		    <artifactId>poi</artifactId>
+		    <version>5.2.5</version>
+		</dependency>
 		<dependency>
 		    <groupId>org.webjars</groupId>
 		    <artifactId>bootstrap</artifactId>

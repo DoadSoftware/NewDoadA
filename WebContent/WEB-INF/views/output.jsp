@@ -241,7 +241,9 @@
 			  </div>
 			  <br>
 			  <button style="background-color:#f44336;color:#FEFEFE;" class="btn btn-sm" type="button"
-		  			name="headToHead_file" id="headToHead_file" onclick="processUserSelection(this)"> Head To Head </button> 
+		  			name="headToHead_file" id="headToHead_file" onclick="processUserSelection(this)"> Head To Head </button>
+		  	  <button style="background-color:#f44336;color:#FEFEFE;" class="btn btn-sm" type="button"
+		  			name="missingText_file" id="missingText_file" onclick="processUserSelection(this)"> Missing Text </button> 
 		  </div>
 	  </div>
      </div>
