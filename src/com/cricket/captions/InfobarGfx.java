@@ -18737,7 +18737,7 @@ public class InfobarGfx
 										+ "$Stat_1$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
-										+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
 										+ "$Stat_3$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
