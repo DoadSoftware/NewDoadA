@@ -3493,10 +3493,10 @@ public class LowerThirdGfx
 			
 			switch (config.getBroadcaster().toUpperCase()) {
 			case Constants.ILT20:
-				lowerThird = new LowerThird(CricketFunctions.getbattingstyle(player.getBattingStyle(),CricketUtil.FULL, true, false).toUpperCase(), player.getFirstname(), surName,
-						"THIS SEASON", "", "", 2,player.getNationality(),team.getTeamBadge(),new String[]{"MATCHES", "WICKETS", "3WI/5WI", "ECONOMY", "BEST"},
-						new String[]{String.valueOf(tournament.getMatches()), String.valueOf(tournament.getWickets()),(tournament.getThreeWicketHaul() == 0 && tournament.getFiveWicketHaul() == 0 ? 
-						"-" : (tournament.getThreeWicketHaul() != 0 ? String.valueOf(tournament.getThreeWicketHaul()) : "-") + "/" + (tournament.getFiveWicketHaul() != 0 ? 
+				lowerThird = new LowerThird(CricketFunctions.getbowlingstyle(player.getBowlingStyle()).toUpperCase(), player.getFirstname(), surName, "THIS SEASON", "", "", 2,
+						player.getNationality(),team.getTeamBadge(),new String[]{"MATCHES", "WICKETS", "3WI/5WI", "ECONOMY", "BEST"},new String[]{String.valueOf(tournament.getMatches()), 
+								String.valueOf(tournament.getWickets()),(tournament.getThreeWicketHaul() == 0 && tournament.getFiveWicketHaul() == 0 ? "-" : 
+								(tournament.getThreeWicketHaul() != 0 ? String.valueOf(tournament.getThreeWicketHaul()) : "-") + "/" + (tournament.getFiveWicketHaul() != 0 ? 
 						String.valueOf(tournament.getFiveWicketHaul()) : "-")),economy,best},null,null,new String[] {"0","150","300","500","650"});
 				break;
 			case Constants.TEST_T20:
