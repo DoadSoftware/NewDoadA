@@ -736,6 +736,7 @@ function processCricketProcedures(whatToProcess,dataToProcess)
 }
 
 function displayStats(data) {
+
     let container = document.getElementById("stats-container");
 
     if (!container) {
@@ -744,7 +745,7 @@ function displayStats(data) {
         document.body.appendChild(container);
     }
 
-    container.innerHTML = ""; // Clear old data
+    container.innerHTML = "";
 
     if (!data || !Array.isArray(data) || data.length === 0) {
         container.innerHTML = "<div>No stats available</div>";
@@ -753,6 +754,7 @@ function displayStats(data) {
 
     // Player name
     const playerName = data[0] || "Unknown Player";
+
     const nameDiv = document.createElement("div");
     nameDiv.id = "player-name";
     nameDiv.textContent = playerName;
@@ -763,13 +765,21 @@ function displayStats(data) {
     statsLine.id = "stats-line";
 
     const statsText = data.slice(1)
-        .filter(item => item && !item.toLowerCase().includes("undefined"))
+        .filter(item => item)
         .map(item => {
-            const [label, value] = item.split(",");
+
+            const [label, ...valueParts] = String(item).split(",");
+            const value = valueParts.join(",").trim();
+
+            if (!value || value.toLowerCase() === "undefined" 
+                       || value.toLowerCase() === "null") {
+                return `<strong>${label}</strong>`;
+            }
+
             return `<strong>${label}</strong> - ${value}`;
         })
-        .join(" &nbsp; ");
-		
+        .join("&nbsp;&nbsp;");
+
     statsLine.innerHTML = statsText;
     container.appendChild(statsLine);
 }
@@ -4670,12 +4680,43 @@ function addItemsToList(whatToProcess,dataToProcess)
 						row.insertCell(1).appendChild(xballselect);
 						setDropdownOptionToSelectOptionArray($(xballselect),1);
 						cellCount = 2;
-					}
-					else if(this.value == 'EXCELS_DATA'){
-						row.insertCell(1).id = 'ExcelsData';
-						cellCount = 2;
-						processCricketProcedures("GRAPHICS-OPTIONS_DATA", whatToProcess + "," +
-							(this.value || $(this).find('option').first().val()));
+					}else if(this.value == 'EXCELS_DATA'){
+
+					    row.insertCell(1).id = 'ExcelsData';
+					    cellCount = 2;
+
+					    // Create Preview button
+					    let previewButton = document.createElement('input');
+					    previewButton.type = 'button';
+					    previewButton.name = 'checkPlayerData';
+					    previewButton.value = 'Preview';
+					    previewButton.id = 'checkPlayerData';
+					    previewButton.onclick = function() {
+					        processUserSelection(this);
+					    };
+
+					    // Create hidden input
+					    let hiddenInput = document.createElement('input');
+					    hiddenInput.type = 'hidden';
+					    hiddenInput.name = 'key_press_hidden_input';
+					    hiddenInput.id = 'key_press_hidden_input';
+					    hiddenInput.value = whatToProcess;
+
+					    // Create container
+					    let previewDiv = document.createElement('div');
+					    previewDiv.style.display = 'inline-flex';
+					    previewDiv.style.alignItems = 'center';
+					    previewDiv.style.gap = '5px';
+
+					    previewDiv.appendChild(previewButton);
+					    previewDiv.appendChild(hiddenInput);
+
+					    // Add Preview button to next cell
+					    row.insertCell(cellCount).appendChild(previewDiv);
+					    cellCount++;
+
+					    processCricketProcedures("GRAPHICS-OPTIONS_DATA", whatToProcess + "," +
+					        this.value);
 					}
 				});
 				select.dispatchEvent(new Event('change'));	

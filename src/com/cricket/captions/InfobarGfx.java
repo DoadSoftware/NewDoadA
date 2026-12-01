@@ -18727,9 +18727,9 @@ public class InfobarGfx
 										+ WhichSide + "$Select_DataType*FUNCTION*Omo*vis_con SET 15\0",print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
-										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
-										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
 										+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
@@ -18791,9 +18791,9 @@ public class InfobarGfx
 										"$Select_DataType*FUNCTION*Omo*vis_con SET 14\0",print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
 										+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
@@ -18875,9 +18875,9 @@ public class InfobarGfx
 										"$Select_DataType*FUNCTION*Omo*vis_con SET 16\0",print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data03"
-										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data03"
-										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data03"
 										+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
@@ -22418,8 +22418,7 @@ public class InfobarGfx
 		return Constants.OK;
 	}
 	@SuppressWarnings("unchecked")
-	public <T> List<T> GetPreviewData(String whatToProcess,Configuration session_configuration, MatchAllData matchAllData) throws JsonMappingException, 
-		JsonProcessingException, InterruptedException {
+	public <T> List<T> GetPreviewData(String whatToProcess,Configuration session_configuration, MatchAllData matchAllData) throws InterruptedException, IOException {
 		
 		int k =0;
 		String best = "-";
@@ -22429,6 +22428,52 @@ public class InfobarGfx
 		List<String> statsData = new ArrayList<String>();
 		
 		switch ((whatToProcess.contains(",") ? whatToProcess.split(",")[0] : whatToProcess)) {
+		case "Alt_8":
+			
+			System.out.println("whatToProcess - " + whatToProcess) ;
+			
+			switch(whatToProcess.split(",")[2].toUpperCase()) {
+			case "EXCELS_DATA":
+				
+				List<Map<String, String>> rows = CricketFunctions.readExcelsData(matchAllData);
+				Map<String, String> row = rows.stream().filter(m -> m.get("order").equals(whatToProcess.split(",")[3])).findFirst().orElse(null);
+				
+				if (row != null) {
+					if(row.get("ContainerToUse") != null) {
+						switch(row.get("ContainerToUse")) {
+						case "BottomComparison":
+							statsData.add(row.get("EnglishText1"));
+							statsData.add(row.get("EnglishText2"));
+							statsData.add(row.get("EnglishText5"));
+							statsData.add("|");
+							statsData.add(row.get("EnglishText3") + "," + row.get("EnglishText4"));
+							statsData.add(row.get("EnglishText6") + "," + row.get("EnglishText7"));
+							break;
+						case "FourBottomStats":
+							statsData.add(row.get("EnglishText1"));
+							statsData.add(row.get("EnglishText2"));
+							statsData.add("|");
+							statsData.add(row.get("EnglishText3") + "," + row.get("EnglishText4"));
+							statsData.add(row.get("EnglishText5") + "," + row.get("EnglishText6"));
+							statsData.add(row.get("EnglishText7") + "," + row.get("EnglishText8"));
+							statsData.add(row.get("EnglishText9") + "," + row.get("EnglishText10"));
+							break;
+						case "ThreeBottomStats":
+							statsData.add(row.get("EnglishText1"));
+							statsData.add(row.get("EnglishText2"));
+							statsData.add("|");
+							statsData.add(row.get("EnglishText3") + "," + row.get("EnglishText4"));
+							statsData.add(row.get("EnglishText5") + "," + row.get("EnglishText6"));
+							statsData.add(row.get("EnglishText7") + "," + row.get("EnglishText8"));
+							break;
+						}	
+					}
+				}
+				break;
+			}
+			
+			return (List<T>) statsData;
+			
 		case "Alt_3": case "Alt_4": case "Control_2":
 			
 			player = CricketFunctions.getPlayerFromMatchData(Integer.valueOf(whatToProcess.split(",")[2]), matchAllData);
