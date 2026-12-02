@@ -360,11 +360,24 @@ public class Caption
 			case "Alt_Shift_O":
 				status = this_lowerThirdGfx.populateBowlerSpeed(whatToProcess,whichSide,matchAllData);
 				break;
-			case "Alt_Shift_K": case "Alt_Shift_X": case "Alt_Shift_T": case "Alt_Shift_V": case "Alt_Shift_Z": case "Alt_Shift_Y":
+			case "Alt_Shift_K": case "Alt_Shift_X": case "Alt_Shift_T": case "Alt_Shift_V": case "Alt_Shift_Z":
 			case "Alt_Shift_C": case "Alt_Shift_B":
 				this_bugsAndMiniGfx.FirstPlayerId = Integer.valueOf((whatToProcess.split(",")[2]).split("_")[1]);
 				status = this_bugsAndMiniGfx.populateLofLeaderBoard(whichSide, whatToProcess, matchAllData, 0);
 				break;
+			case "Alt_Shift_Y":
+				switch(config.getBroadcaster().toUpperCase()) {
+				case Constants.ILT20:
+					this_fullFramesGfx.FirstPlayerId = Integer.valueOf((whatToProcess.split(",")[2]).split("_")[1]);
+					this_fullFramesGfx.this_ALL_FF.FirstPlayerId = Integer.valueOf((whatToProcess.split(",")[2]).split("_")[1]);
+					
+					status = this_fullFramesGfx.populateLeaderBoard(whichSide, whatToProcess, matchAllData, 0);
+					break;
+				default:
+					this_bugsAndMiniGfx.FirstPlayerId = Integer.valueOf((whatToProcess.split(",")[2]).split("_")[1]);
+					status = this_bugsAndMiniGfx.populateLofLeaderBoard(whichSide, whatToProcess, matchAllData, 0);
+					break;
+				}
 			case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
 			case "Alt_Shift_W": case "Alt_k": case "Control_Shift_F8":
 				switch(whatToProcess.split(",")[0]) {

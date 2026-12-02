@@ -54,6 +54,7 @@ import com.cricket.model.Dictionary;
 import com.cricket.model.DuckWorthLewis;
 import com.cricket.model.EventFile;
 import com.cricket.model.EverestBugs;
+import com.cricket.model.FastestFifty;
 import com.cricket.model.FieldersData;
 import com.cricket.model.Fixture;
 import com.cricket.model.Ground;
@@ -1359,7 +1360,7 @@ public class IndexController
 			}
 			
 		case "z": case "x": case "c": case "v": case "Control_Shift_Z": case "Control_Shift_Y": 
-		case "Alt_Shift_K": case "Alt_Shift_X": case "Alt_Shift_T": case "Alt_Shift_V": case "Alt_Shift_Z": case "Alt_Shift_Y":
+		case "Alt_Shift_K": case "Alt_Shift_X": case "Alt_Shift_T": case "Alt_Shift_V": case "Alt_Shift_Z": //case "Alt_Shift_Y":
 			List<Tournament> tournament_stats = new ArrayList<Tournament>();
 			
 			tournament_stats = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead.getH2hPlayer(), cricketService, 
@@ -1367,6 +1368,12 @@ public class IndexController
 			
 			switch (whatToProcess) {
 			case "z": case "Alt_Shift_K":
+				for(Tournament tourn : tournament_stats) {
+					for(FastestFifty bs : tourn.getBatsman_fastest_fifty()) {
+						System.out.println("NAME ========================== " + bs.getPlayer().getFull_name() + "   BALLS ============ " + bs.getBalls());
+		            }
+					
+				}
 				Collections.sort(tournament_stats,new CricketFunctions.BatsmenMostRunComparator());
 				break;
 			case "x": case "Alt_Shift_X":
@@ -1415,7 +1422,42 @@ public class IndexController
 				}
 	        }
 	        
-			return (List<T>) top_ten_beststat;	
+			return (List<T>) top_ten_beststat;
+		case "Alt_Shift_Y":
+			
+			if(session_configuration.getBroadcaster().equalsIgnoreCase(Constants.ILT20)) {
+				List<Tournament> tournamentsStat = new ArrayList<Tournament>();
+				
+				tournamentsStat = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead.getH2hPlayer(), cricketService, 
+		                session_match, past_tournament_stats);
+				 
+				List<FastestFifty> top_ten_fifty = new ArrayList<FastestFifty>();
+				for (Tournament tourn : tournamentsStat) {
+				    for (FastestFifty bs : tourn.getBatsman_fastest_fifty()) {
+				        FastestFifty p = CricketFunctions.getProcessedBatsmanFastFifty(bs);
+				        String b = p.getBalls();
+				        if (b != null && !b.trim().isEmpty() && !b.trim().equals("-")) {   // only players with a fifty
+				            top_ten_fifty.add(p);
+				        }
+				    }
+				}
+
+				Collections.sort(top_ten_fifty, new CricketFunctions.BatsmanFastestFiftyComparator());
+				return (List<T>) top_ten_fifty;
+			}else {
+				List<Tournament> tournament_statsss = new ArrayList<Tournament>();
+				
+				tournament_statsss = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead.getH2hPlayer(), cricketService, 
+						session_match, past_tournament_stats);
+				
+				switch (whatToProcess) {
+				case "Alt_Shift_Y":
+					Collections.sort(tournament_statsss,new CricketFunctions.BestBowlerEconomyComparator());
+					break;	
+				}
+				return (List<T>) tournament_statsss;
+			}
+				
 		}
 		return null;
 	}

@@ -7882,9 +7882,19 @@ function addItemsToList(whatToProcess,dataToProcess)
 			case 'Control_Shift_Z': case 'Alt_Shift_Z': 
 				header_text.innerHTML = 'LEADERBOARD - BEST STRIKE RATE'
 				break;
-			case 'Control_Shift_Y': case 'Alt_Shift_Y':
+			case 'Control_Shift_Y':
 				header_text.innerHTML = 'LEADERBOARD - BEST ECONOMY'
 				break;
+			case 'Alt_Shift_Y':
+				switch($('#selected_broadcaster').val().toUpperCase()){ 
+				case "ILT20":
+					header_text.innerHTML = 'LEADERBOARD - FASTEST FIFTY'
+					break;
+				default:
+					header_text.innerHTML = 'LEADERBOARD - BEST ECONOMY'
+					break;	
+				}
+				break;	
 			case 'Alt_k':
 				header_text.innerHTML = 'LEADERBOARD - SUPER STRIKER OF THE MATCH'
 				break;
@@ -7916,7 +7926,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				cellCount = cellCount + 1
 								
 				break;
-			case 'Control_Shift_Y': case 'Alt_Shift_Y':
+			case 'Control_Shift_Y': //case 'Alt_Shift_Y':
 				select = document.createElement('select');
 				select.id = 'selectPlayerName';
 				select.name = select.id;
@@ -7939,6 +7949,43 @@ function addItemsToList(whatToProcess,dataToProcess)
 				setDropdownOptionToSelectOptionArray($(select),0);
 				cellCount = cellCount + 1
 				break;
+			case 'Alt_Shift_Y':
+				select = document.createElement('select');
+				select.id = 'selectPlayerName';
+				select.name = select.id;
+				num = 0;
+
+				switch($('#selected_broadcaster').val().toUpperCase()){
+				case 'ILT20':
+					for(i=0;i<dataToProcess.length;i++){
+						if(num<5){
+							option = document.createElement('option');
+				            option.value = (num+1)+ "_" + dataToProcess[i].playerId;
+				            option.text = dataToProcess[i].player.full_name;
+				            select.appendChild(option);
+				            num++;
+						}
+					}
+					break;
+				default:
+					for(i=0;i<dataToProcess.length;i++){
+						if(dataToProcess[i].ballsBowled>=30){
+							if(num<5){
+								option = document.createElement('option');
+					            option.value = (num+1)+ "_" + dataToProcess[i].playerId;
+					            option.text = dataToProcess[i].player.full_name;
+					            select.appendChild(option);
+					            num++;
+							}
+						}
+					}
+					break;	
+				}
+				select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 0)");
+				row.insertCell(cellCount).appendChild(select);
+				setDropdownOptionToSelectOptionArray($(select),0);
+				cellCount = cellCount + 1
+				break;	
 			case 'Control_Shift_Z': case 'Alt_Shift_Z':
 				select = document.createElement('select');
 				select.id = 'selectPlayerName';

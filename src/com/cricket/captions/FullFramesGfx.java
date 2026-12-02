@@ -16,6 +16,7 @@ import com.cricket.model.BattingCard;
 import com.cricket.model.BestStats;
 import com.cricket.model.Configuration;
 import com.cricket.model.EventFile;
+import com.cricket.model.FastestFifty;
 import com.cricket.model.Fixture;
 import com.cricket.model.ForeignLanguageData;
 import com.cricket.model.Ground;
@@ -1637,6 +1638,7 @@ public class FullFramesGfx
 	{
 		this_ALL_FF.tournaments = new ArrayList<Tournament>();
 		this_ALL_FF.top_batsman_beststat.clear();
+		this_ALL_FF.top_batsman_fifty.clear();
 		this_ALL_FF.Teams = Teams;
 		
 		switch (whatToProcess.split(",")[0]) {
@@ -1736,6 +1738,20 @@ public class FullFramesGfx
 			this_ALL_FF.tournaments = new ArrayList<>(this_ALL_FF.tournaments.size() > 5 
 				    ? this_ALL_FF.tournaments.subList(0, 5) : this_ALL_FF.tournaments);
 			break;
+		 case "Alt_Shift_Y":
+				this_ALL_FF.top_batsman_fifty = new ArrayList<FastestFifty>();
+				for (Tournament tourn : this_ALL_FF.tournaments) {
+				    for (FastestFifty bs : tourn.getBatsman_fastest_fifty()) {
+				        FastestFifty p = CricketFunctions.getProcessedBatsmanFastFifty(bs);
+				        String b = p.getBalls();
+				        if (b != null && !b.trim().isEmpty() && !b.trim().equals("-")) {   // only players with a fifty
+				        	this_ALL_FF.top_batsman_fifty.add(p);
+				        }
+				    }
+				}
+				
+				Collections.sort(this_ALL_FF.top_batsman_fifty,new CricketFunctions.BatsmanFastestFiftyComparator());
+				break;	
 		}
 		
 		status = PopulateFfHeader(WhichSide, whatToProcess.split(",")[0], matchAllData, WhichInning);
@@ -1944,7 +1960,7 @@ public class FullFramesGfx
 		case "Alt_Shift_F1":
 			return this_ALL_FF.ScoreCardContributionBody(print_writers, WhichSide, config, matchAllData, inning);
 		case "z": case "x":	case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
-		case "Alt_k": case "Control_Shift_F8":
+		case "Alt_k": case "Control_Shift_F8": case "Alt_Shift_Y":
 			return this_ALL_FF.LeaderBoardBody(print_writers, WhichSide,whatToProcess, config, matchAllData, inning);
 		case "Shift_P": case "Shift_Q":
 			return this_ALL_FF.ThisSeriesBody(print_writers, WhichSide,whatToProcess, config, matchAllData, inning);
@@ -1962,7 +1978,7 @@ public class FullFramesGfx
 		case "Shift_P": case "Shift_Q":	case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
 		case "Alt_Shift_W": case "Control_Shift_F4": case "Control_Shift_F5": case "Shift_T": case "Control_Shift_F1": case "Control_Shift_D": case "Alt_z":
 		case "Alt_k": case "Control_Shift_F8": case "Alt_Shift_!": case "Alt_Shift_I": case "Alt_Shift_U":  case "Shift_F8": case "Control_3": case "Control_8":
-		case "Control_Shift_F2":
+		case "Control_Shift_F2": case "Alt_Shift_Y":
 			switch (config.getBroadcaster().toUpperCase()) {
 			case Constants.BCCI:
 				return this_FC_FF.populateHeader(print_writers, WhichSide, whatToProcess, matchAllData, inning, config, multilanguagedata, 
