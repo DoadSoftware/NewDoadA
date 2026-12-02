@@ -3855,14 +3855,6 @@ public class InfobarGfx
 //						+ "*GEOM*TEXT SET " + inning.getBatting_team().getTeamName2() + "\0", print_writers);
 //				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Push$Normal$ScoreSection$DataAll$Shrink$txt_TeamLastName"
 //						+ "*GEOM*TEXT SET " + inning.getBatting_team().getTeamName3() + "\0", print_writers);
-				
-				//Big Ticket
-				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$select_Language*FUNCTION*Omo*vis_con SET ", 
-						config, Constants.ILT20, print_writers, foreignLanguageOmo);
-				foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "POWERPLAY", "", null, 0, foreignLanguageDataList);
-				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$English$txt_PowerPlay*GEOM*TEXT SET ", 
-						config, Constants.ILT20, print_writers, foreignLanguageData);
-				
 			}
 			
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Push$Normal$ScoreSection$DataAll$ScoreAll$txt_Runs"
@@ -18752,7 +18744,8 @@ public class InfobarGfx
 								
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
 										+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
-								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, "", multilanguagedata, row.get("EnglishText1"),"", null, 0, foreignLanguageDataList);
+								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, row.get("EnglishText1"),
+										CricketUtil.TICKERNAME, null, 0, foreignLanguageDataList);
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data02"
 										+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 								
@@ -18795,44 +18788,105 @@ public class InfobarGfx
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
 										+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_1$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_2$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+								if(!matchAllData.getSetup().getAwayTeam().getTeamBadge().equalsIgnoreCase(row.get("TeamColourToUse")) && 
+										!matchAllData.getSetup().getHomeTeam().getTeamBadge().equalsIgnoreCase(row.get("TeamColourToUse"))) {
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_1$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "EVENT" + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_2$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "EVENT" + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_3$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_3$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "EVENT" + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_4$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + "EVENT" + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_4$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "EVENT" + "\0", print_writers);
+									
+								}else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_1$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_2$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_3$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_3$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+									
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_4$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Stat_4$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+								}
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_3$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_3$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
+								String playerName = row.get("EnglishText1");
+								String splitBy = "";
+
+								if (playerName.contains(" - ")) {
+								    splitBy = " - ";
+								} else if (playerName.contains(" v ")) {
+								    splitBy = " v ";
+								}
+
+								if (!splitBy.isEmpty()) {
+								    String[] players = playerName.split(java.util.regex.Pattern.quote(splitBy));
+
+								    String player1 = players[0].trim();
+								    String player2 = players[1].trim();
 								
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_4$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + row.get("TeamColourToUse") + "\0", print_writers);
-								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Stat_4$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + row.get("TeamColourToUse") + "\0", print_writers);
-								
-								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
-								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "","", null, 0, foreignLanguageDataList);
-								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Name$English$txt_First_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
-								
-								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
-								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, "", multilanguagedata, row.get("EnglishText1"),"", null, 0, foreignLanguageDataList);
-								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
-										+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+								    CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+								    foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, players[0],
+											CricketUtil.TICKERNAME, null, 0, foreignLanguageDataList);
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$English$txt_First_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+									
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+									
+									foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, splitBy.trim(), "", null, 1,foreignLanguageDataList);
+								  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, players[1], 
+								  			CricketUtil.TICKERNAME, null, 2,foreignLanguageDataList);
+								    foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
+								    
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+								    
+								}else {
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+									foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "","", null, 0, foreignLanguageDataList);
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$English$txt_First_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+									
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+									foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, row.get("EnglishText1"),
+											CricketUtil.TICKERNAME, null, 0, foreignLanguageDataList);
+									CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
+											+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+								}
 								
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
 										+ "$Info$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
 								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, row.get("EnglishText2"),"", null, 0, foreignLanguageDataList);
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
 										+ "$Info$English$txt_Text*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
-								
 								
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data01"
 										+ "$Stat_1$Stats$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
@@ -18902,7 +18956,8 @@ public class InfobarGfx
 								
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data03"
 										+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
-								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, "", multilanguagedata, row.get("EnglishText1"),"", null, 0, foreignLanguageDataList);
+								foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FULLNAME, multilanguagedata, row.get("EnglishText1"),
+										CricketUtil.TICKERNAME, null, 0, foreignLanguageDataList);
 								CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_Multi_Data03"
 										+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 								
@@ -22852,6 +22907,15 @@ public class InfobarGfx
 	        case 3: return number + "rd";
 	        default: return number + "th";
 	    }
+	}
+	
+	public void bigTicketPowerPlay() {
+		//Big Ticket
+		CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$select_Language*FUNCTION*Omo*vis_con SET ", 
+				config, Constants.ILT20, print_writers, foreignLanguageOmo);
+		foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "POWERPLAY", "", null, 0, foreignLanguageDataList);
+		CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$BigTicket$All$English$txt_PowerPlay*GEOM*TEXT SET ", 
+				config, Constants.ILT20, print_writers, foreignLanguageData);
 	}
 	
 	public String replaceOrdinalInText(String input) {

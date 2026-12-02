@@ -7,7 +7,6 @@ import java.util.concurrent.TimeUnit;
 
 import com.cricket.containers.Infobar;
 import com.cricket.containers.LowerThird;
-import com.cricket.controller.IndexController;
 import com.cricket.model.Configuration;
 import com.cricket.model.MatchAllData;
 import com.cricket.util.CricketFunctions;

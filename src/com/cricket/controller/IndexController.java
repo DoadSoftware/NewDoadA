@@ -336,6 +336,9 @@ public class IndexController
 				case Constants.TEST_T20:
 					this_caption.this_lowerThirdGfx.PopulateL3rdBaseAndTextColor(whichBase);
 					break;
+				case Constants.ILT20:
+					this_caption.this_infobarGfx.bigTicketPowerPlay();
+					break;
 				}
 				break;
 			}
