@@ -4578,7 +4578,7 @@ public class ALL_FF
 					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BEST FIGURES", "", null, 0, foreignLanguageDataList);
 					break;
 				case "Alt_Shift_Y":
-					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "FASTEST FIFTY", "", null, 0, foreignLanguageDataList);
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "FASTEST FIFTIES", "", null, 0, foreignLanguageDataList);
 					break;
 				}
 				CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard_Normal$RightPanel$Main$TitleGrp$ProfileAllDataGrp$Name_grp$"
@@ -25878,24 +25878,25 @@ public class ALL_FF
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard_Normal$RightPanel$Main$Row" + rowId + "$LeaderBoardAll$Name_grp"
 								+ "$Hindi$FlagGrp$img-Flag*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + top_batsman_fifty.get(i).getPlayer().getNationality() +"\0", print_writers);
 						
-						
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"vs" ,"", null, 1,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, top_batsman_fifty.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
-								"", null, 2,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, Teams.get(top_batsman_fifty.get(i).getPlayer()
+								.getTeamId() - 1).getTeamName1(),"", null, 1,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"v" ,"", null, 2,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, top_batsman_fifty.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
+								"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 4,foreignLanguageDataList);
 						
 						matchNumber = top_batsman_fifty.get(i).getMatchNumber().replaceAll("0+(\\d+)", "$1");
 						
 						if(matchNumber.contains("MATCH")){
 				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[0],
-				  					"", null, 4,foreignLanguageDataList);
+				  					"", null, 5,foreignLanguageDataList);
 						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[1],
-								    "", null, 5,foreignLanguageDataList);
+								    "", null, 6,foreignLanguageDataList);
 						  	
 						  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 					  	}else {
 					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, matchNumber, 
-					  					"", null, 4, foreignLanguageDataList);
+					  					"", null, 5, foreignLanguageDataList);
 					  	}
 						
 						foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
@@ -25989,24 +25990,25 @@ public class ALL_FF
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard_Normal$RightPanel$Main$Row" + rowId + "$LeaderBoardAll$Name_grp"
 								+ "$Hindi$FlagGrp$img-Flag*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + top_batsman_beststat.get(i).getPlayer().getNationality() +"\0", print_writers);
 						
-						
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"vs" ,"", null, 1,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, top_batsman_beststat.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
-								"", null, 2,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, Teams.get(top_batsman_beststat.get(i).getPlayer()
+								.getTeamId() - 1).getTeamName1(),"", null, 1,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"v" ,"", null, 2,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, top_batsman_beststat.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
+								"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 4,foreignLanguageDataList);
 						
 						matchNumber = top_batsman_beststat.get(i).getMatchNumber().replaceAll("0+(\\d+)", "$1");
 						
 						if(matchNumber.contains("MATCH")){
 				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[0],
-				  					"", null, 4,foreignLanguageDataList);
+				  					"", null, 5,foreignLanguageDataList);
 						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[1],
-								    "", null, 5,foreignLanguageDataList);
+								    "", null, 6,foreignLanguageDataList);
 						  	
 						  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 					  	}else {
 					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, matchNumber, 
-					  					"", null, 4, foreignLanguageDataList);
+					  					"", null, 5, foreignLanguageDataList);
 					  	}
 						
 						foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
@@ -26106,24 +26108,25 @@ public class ALL_FF
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Leaderboard_Normal$RightPanel$Main$Row" + rowId + "$LeaderBoardAll$Name_grp"
 								+ "$Hindi$FlagGrp$img-Flag*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + top_bowler_beststats.get(i).getPlayer().getNationality() +"\0", print_writers);
 						
-						
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"vs" ,"", null, 1,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, "", multilanguagedata, top_bowler_beststats.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
-								"", null, 2,foreignLanguageDataList);
-						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, Teams.get(top_bowler_beststats.get(i).getPlayer()
+								.getTeamId() - 1).getTeamName1(),"", null, 1,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"v" ,"", null, 2,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_4, multilanguagedata, top_bowler_beststats.get(i).getOpponentTeam().getTeamName1().toUpperCase(),
+								"", null, 3,foreignLanguageDataList);
+						foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,"," ,"", null, 4,foreignLanguageDataList);
 						
 						matchNumber = top_bowler_beststats.get(i).getMatchNumber().replaceAll("0+(\\d+)", "$1");
 						
 						if(matchNumber.contains("MATCH")){
 				  			foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[0],
-				  					"", null, 4,foreignLanguageDataList);
+				  					"", null, 5,foreignLanguageDataList);
 						  	foreignLanguageDataList = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata,matchNumber.split(" ")[1],
-								    "", null, 5,foreignLanguageDataList);
+								    "", null, 6,foreignLanguageDataList);
 						  	
 						  	foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
 					  	}else {
 					  			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, matchNumber, 
-					  					"", null, 4, foreignLanguageDataList);
+					  					"", null, 5, foreignLanguageDataList);
 					  	}
 						
 						foreignLanguageData.add(CricketFunctions.MergeForeignLanguageDataListToSingleObject(foreignLanguageDataList));
