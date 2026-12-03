@@ -22538,7 +22538,8 @@ public class InfobarGfx
 			}
 			
 			if(!whatToProcess.split(",")[3].equalsIgnoreCase("ACC_BOUNDARY_CAREER") && !whatToProcess.split(",")[3].equalsIgnoreCase("ACC_BOUNDARY") 
-					&& !whatToProcess.split(",")[3].equalsIgnoreCase("ILT20_BOUNDARY_CAREER") && !whatToProcess.split(",")[3].equalsIgnoreCase("ILT20_BOUNDARY")) {
+					&& !whatToProcess.split(",")[3].equalsIgnoreCase("ILT20_BOUNDARY_CAREER") && !whatToProcess.split(",")[3].equalsIgnoreCase("ILT20_BOUNDARY") 
+					&& !whatToProcess.split(",")[3].equalsIgnoreCase("THIS_SERIES")) {
 				statsType = statsTypes.stream().filter(stype -> stype.getStatsShortName().equalsIgnoreCase(whatToProcess.split(",")[3])).findAny().orElse(null);
 				if(statsTypes == null) {
 					statsData.add("InfoBarPlayerProfile: Stats Type not found for profile [" + whatToProcess.split(",")[3] + "]");
@@ -22613,6 +22614,26 @@ public class InfobarGfx
 						stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
 						stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
 						break;
+					default:
+						if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.DT20)) {
+							statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("DT20")).findAny().orElse(null);
+							stat.setStats_type(statsType);
+							stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
+							stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
+						}else if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.IT20)) {
+							statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("IT20")).findAny().orElse(null);
+							stat.setStats_type(statsType);
+							stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
+							stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
+						}
+						
+						break;
+					}
+				}
+			}else {
+				switch (config.getBroadcaster()) {
+				case Constants.ACC: case Constants.ILT20:
+					switch (whatToProcess.split(",")[3].toUpperCase()) {
 					case "THIS_SERIES":
 						ts = CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead, cricketService, matchAllData, 
 								past_tournament_stats);
@@ -22683,26 +22704,6 @@ public class InfobarGfx
 							break;
 						}
 						break;
-					default:
-						if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.DT20)) {
-							statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("DT20")).findAny().orElse(null);
-							stat.setStats_type(statsType);
-							stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
-							stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
-						}else if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.IT20)) {
-							statsType = statsTypes.stream().filter(st -> st.getStatsShortName().equalsIgnoreCase("IT20")).findAny().orElse(null);
-							stat.setStats_type(statsType);
-							stat = CricketFunctions.updateTournamentWithH2h(stat, headToHead, matchAllData, CricketUtil.FULL);
-							stat = CricketFunctions.updateStatisticsWithMatchData(stat, matchAllData, CricketUtil.FULL);
-						}
-						
-						break;
-					}
-				}
-			}else {
-				switch (config.getBroadcaster()) {
-				case Constants.ACC: case Constants.ILT20:
-					switch (whatToProcess.split(",")[3].toUpperCase()) {
 					case "ACC_BOUNDARY": case "ILT20_BOUNDARY":
 						this_series =  CricketFunctions.extractTournamentData("CURRENT_MATCH_DATA", false, headToHead,cricketService, matchAllData, past_tournament_stats);
 						tournament = this_series.stream().filter(tourn -> tourn.getPlayerId() == player.getPlayerId()).findAny().orElse(null);
