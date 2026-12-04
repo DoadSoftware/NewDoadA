@@ -18031,14 +18031,16 @@ public class InfobarGfx
 					
 					switch (matchAllData.getSetup().getMatchType().toUpperCase()) {
 					case CricketUtil.ODI: case CricketUtil.OD:
-						if(matchAllData.getSetup().getReducedOvers() != null && Integer.valueOf(matchAllData.getSetup().getReducedOvers()) > 0) {
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
-									+ "txt_Data1*GEOM*TEXT SET " + matchAllData.getSetup().getReducedOvers() + "\0", print_writers);
-							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
-									+ "txt_Head2*GEOM*TEXT SET " + "OVERS"
-									+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()
-											? matchAllData.getSetup().getTargetType().toUpperCase():"") + "\0", print_writers);
-						} else if(CricketFunctions.GetTargetData(matchAllData).getRemaningBall() >= 100) {
+						
+//						if(matchAllData.getSetup().getReducedOvers() != null && Integer.valueOf(matchAllData.getSetup().getReducedOvers()) > 0) {
+//							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
+//									+ "txt_Data1*GEOM*TEXT SET " + matchAllData.getSetup().getReducedOvers() + "\0", print_writers);
+//							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
+//									+ "txt_Head2*GEOM*TEXT SET " + "OVERS"
+//									+ (matchAllData.getSetup().getTargetType() != null && !matchAllData.getSetup().getTargetType().isEmpty()
+//											? matchAllData.getSetup().getTargetType().toUpperCase():"") + "\0", print_writers);
+//						} 
+						if(CricketFunctions.GetTargetData(matchAllData).getRemaningBall() >= 100) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
 									+ "txt_Data1*GEOM*TEXT SET " + CricketFunctions.OverBalls(0, CricketFunctions.GetTargetData(matchAllData).getRemaningBall()) + "\0", print_writers);
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$Equation$Bottom$"
