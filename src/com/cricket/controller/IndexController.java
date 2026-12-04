@@ -324,7 +324,7 @@ public class IndexController
 			whichBase = "Day";
 			
 			switch (select_broadcaster) {
-			case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SL_SERIES:
+			case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES:
 			case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.AFG_SERIES: case Constants.TEST_T20: case Constants.ILT20:
 				if(session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)) {
 					this_scene.LoadScene("FULL-FRAMERS", print_writers, session_configuration);
@@ -488,7 +488,7 @@ public class IndexController
 			}
 			
 			switch (session_configuration.getBroadcaster()) {
-			case Constants.BCCI: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SL_SERIES: case Constants.TG20: case Constants.APLT20:
+			case Constants.BCCI: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES: case Constants.TG20: case Constants.APLT20:
 			case Constants.AFG_SERIES: case Constants.TEST_T20: case Constants.ILT20:
 				if(show_speed == true) {
 					if (speedFile.exists()) {
@@ -663,7 +663,7 @@ public class IndexController
 					break;
 				default:
 					switch (session_configuration.getBroadcaster()) {
-					case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SL_SERIES:
+					case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES:
 					case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.ILT20:
 						if(!session_configuration.getPrimaryVariousOptions().contains(Constants.FULL_FRAMER)
 							&& this_animation.getTypeOfGraphicsOnScreen(session_configuration, valueToProcess).contains(Constants.FULL_FRAMER)) {
@@ -683,7 +683,7 @@ public class IndexController
 						}
 						
 						switch (session_configuration.getBroadcaster()) {
-						case Constants.ACC:
+						case Constants.ACC: case Constants.PAK_U19:
 							break;
 						default:
 							if(this_animation.getTypeOfGraphicsOnScreen(session_configuration, valueToProcess).contains(Constants.LOWER_THIRD)||
@@ -945,7 +945,7 @@ public class IndexController
 				processAnimations("ANIMATE-IN-GRAPHICS", session_configuration, "Alt_8,,BLANK", print_writers);
 			}
 			break;
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			
 			if(this_caption.this_infobarGfx.infobar.getSection5() != null && !this_caption.this_infobarGfx.infobar.getSection5().isEmpty()) {
 				this_caption.PopulateGraphics("Alt_5,,BLANK", session_match);
@@ -1061,7 +1061,7 @@ public class IndexController
 					case Constants.TRI_SERIES: case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.ILT20:
 						TimeUnit.MILLISECONDS.sleep(300);
 						break;
-					case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.AFG_SL_SERIES:
+					case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES:
 						TimeUnit.MILLISECONDS.sleep(700);
 						break;
 					}
@@ -1076,7 +1076,7 @@ public class IndexController
 					case Constants.TRI_SERIES:  case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.ILT20:
 						TimeUnit.MILLISECONDS.sleep(300);
 						break;
-					case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.AFG_SERIES: case Constants.TEST_T20:
+					case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SERIES: case Constants.TEST_T20:
 						TimeUnit.MILLISECONDS.sleep(700);
 						break;
 					}
@@ -1143,7 +1143,7 @@ public class IndexController
 						case Constants.TRI_SERIES: case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.ILT20:
 							TimeUnit.MILLISECONDS.sleep(400);
 							break;
-						case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.AFG_SL_SERIES:
+						case Constants.BAN_AFG_SERIES: case Constants.WCL:  case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES:
 							TimeUnit.MILLISECONDS.sleep(1500);
 							break;
 						}
@@ -1471,7 +1471,7 @@ public class IndexController
 		InterruptedException, URISyntaxException, jakarta.xml.bind.JAXBException
 	{
 		switch (config.getBroadcaster()) {
-		case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SL_SERIES:
+		case Constants.BCCI: case Constants.TRI_SERIES: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SL_SERIES:
 		case Constants.MT20: case Constants.TG20: case Constants.APLT20: case Constants.AFG_SERIES: case Constants.TEST_T20: case Constants.ILT20:
 			switch (typeOfUpdate) {
 			case "START_DB":

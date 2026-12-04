@@ -140,7 +140,7 @@ public class Animation
 
 			}
 			break;
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "Shift_F12": case "Alt_2": case "Alt_7": case "Alt_8": case "Alt_5": case "Alt_e":
 			case "Alt_3": case "Alt_4":	
@@ -2204,7 +2204,7 @@ public class Animation
 				break;
 			}
 			break;
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			switch (whatToProcess.split(",")[0]) {
 			case "ArrowUp":
 				if(this.infobar.isInfobar_on_screen() == true && this.infobar.isInfobar_pushed()) {
@@ -2372,10 +2372,26 @@ public class Animation
 				caption.this_infobarGfx.infobar.setInfobar_status("IDENT");
 				break;
 			case "F12":	
-				if(this.infobar.isInfobar_on_screen()) {
-					processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$IdentOut", "START");
-				}else {
+				
+				switch(config.getBroadcaster().toUpperCase()) {
+				case Constants.PAK_U19:
+					if(this.infobar.isInfobar_on_screen()) {
+						processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$IdentOut", "START");
+					}else {
+//						processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In$BaseIn", "START");
+					}
+					
 					processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In$BaseIn", "START");
+					break;
+				default:
+					if(this.infobar.isInfobar_on_screen()) {
+						processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$IdentOut", "START");
+					}else {
+						processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In$BaseIn", "START");
+					}
+					
+//					processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In$BaseIn", "START");
+					break;
 				}
 				
 				processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$In$Logos", "START");
@@ -4936,7 +4952,7 @@ public class Animation
 				break;
 			}
 			break;
-		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_F12": case "F12":
 				switch (whatToProcess.split(",")[0]) {
@@ -6913,7 +6929,7 @@ public class Animation
 				break;
 			}
 			break;
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			switch (whatToProcess.split(",")[0]) {
 			case "Shift_F12":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$IdentInfo_Change", "START");
@@ -8536,7 +8552,7 @@ public class Animation
 				break;
 			}
 			break;
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			switch (whatToProcess.split(",")[0]) {
 			case "Shift_F12":
 				processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$IdentInfo_Change", "SHOW 0.0");
@@ -9448,7 +9464,7 @@ public class Animation
 			}
 			this.whichGraphicOnScreen = "";
 			break;
-		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 			processAnimation("", print_writers, "MatchID", "SHOW 0.0");
 			processAnimation(Constants.BACK, print_writers, "Plotter", "SHOW 0.0");
 			processAnimation("", print_writers, "Full_Frames", "SHOW 0.0");
@@ -9456,7 +9472,7 @@ public class Animation
 			processAnimation("", print_writers, "Full_Frames$Main_Graphics$In_Out$Top5$In_Out$Out", "SHOW 3.800");
 			
 			switch (config.getBroadcaster().toUpperCase()) {
-			case Constants.ACC:
+			case Constants.ACC: case Constants.PAK_U19:
 				processAnimation("", print_writers, "Wipe_BG_In_Out", "SHOW 0.0");
 				break;
 			}
@@ -10132,7 +10148,7 @@ public class Animation
 						break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 					switch(whatToProcess.split(",")[0]) {
 					case "m": case "Control_m":
 						previewCommand = "MatchID$Start_End$In 3.600 MatchID$ALL$In 2.660";
@@ -10250,7 +10266,7 @@ public class Animation
 					}
 					
 					switch (config.getBroadcaster().toUpperCase()) {
-					case Constants.ACC:
+					case Constants.ACC: case Constants.PAK_U19:
 						//previewCommand = previewCommand + " Wipe_BG_In_Out$In_Out 1.800 Wipe_BG_In_Out$In_Out$In 1.600";
 						break;
 					}
@@ -10841,7 +10857,7 @@ public class Animation
 						break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 					switch(whatToProcess.split(",")[0]) {
 					case "z": case "x": case "c": case "v": case "Control_z": case "Control_x": case "Control_Shift_Z": case "Control_Shift_Y":
 						previewCommand = previewCommand + "Full_Frames$Main_Graphics$Change$Side2_In 1.100 Full_Frames$Main_Graphics$Change$Top5 2.900 "
@@ -10973,7 +10989,7 @@ public class Animation
 					}
 					
 					switch (config.getBroadcaster().toUpperCase()) {
-					case Constants.ACC:
+					case Constants.ACC: case Constants.PAK_U19:
 //						previewCommand = previewCommand + " Wipe_BG_In_Out$Change 1.000";
 						break;
 					}
@@ -11088,7 +11104,7 @@ public class Animation
 			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.AFG_SL_SERIES: case Constants.TG20: case Constants.APLT20: case Constants.AFG_SERIES: case Constants.TEST_T20:
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/gfx_FullFrames " + "C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
 				break;
-			case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+			case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER PREVIEW SCENE*/Default/FullFrames " + "C:/Temp/Preview.tga " + previewCommand + "\0", print_writer);
 				break;
 			default:
@@ -11248,7 +11264,7 @@ public class Animation
 						break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 					switch(whatToProcess.split(",")[0]) {
 					case "Alt_Shift_Q":
 						previewCommand = "Plotter 1.000 Plotter$In 1.000 Plotter$Out 1.000";
@@ -11486,7 +11502,7 @@ public class Animation
 						break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 					switch(whatToProcess.split(",")[0]) {
 					case "Control_3": case "Control_8":
 						previewCommand = "Lof_Profile$Change$Image 1.500 Lof_Profile$Change$Data 1.500";
@@ -11631,7 +11647,7 @@ public class Animation
 						 break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 					switch(whatToProcess.split(",")[0]) {
 					case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Control_Shift_R":
 					case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case "Alt_p": case "Control_Shift_F3":  
@@ -11756,7 +11772,7 @@ public class Animation
 						break;
 					}
 					break;
-				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: 
+				case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: 
 					switch(whatToProcess.split(",")[0]) {
 					case "Shift_O": case "Control_k": case "k": case "g": case "y": case "Control_Shift_R":
 					case "h": case "Shift_F4": case "Shift_F":case "Alt_b": case "Alt_p": case "Control_Shift_F3":  
@@ -11838,7 +11854,7 @@ public class Animation
 					}
 				}
 				break;
-			case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SERIES:
+			case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SERIES:
 				if(whichside == 1) {
 					switch(whatToProcess.split(",")[0]) {
 					case "Shift_F1": case "Shift_F2": case "Alt_F1": case "Alt_F2":case "Alt_Shift_F8": case "Alt_F7": case "Control_Alt_F3":

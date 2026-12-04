@@ -278,7 +278,7 @@ public class BugsAndMiniGfx
 	public String populatePointsTable(String whatToProcess, MatchAllData matchAllData,int WhichSide) throws InterruptedException, JAXBException, StreamReadException, DatabindException, FileNotFoundException, IOException
 	{
 		switch (config.getBroadcaster().toUpperCase()) {
-		case Constants.ACC:
+		case Constants.ACC: case Constants.PAK_U19:
 			if(new File(CricketUtil.CRICKET_DIRECTORY + CricketUtil.LEAGUE_TABLE_DIRECTORY + WhichGroup + CricketUtil.XML_EXTENSION).exists()) {
 				leagueTable = (LeagueTable)JAXBContext.newInstance(LeagueTable.class).createUnmarshaller().unmarshal(
 						new File(CricketUtil.CRICKET_DIRECTORY + CricketUtil.LEAGUE_TABLE_DIRECTORY + WhichGroup + CricketUtil.XML_EXTENSION));
@@ -781,7 +781,7 @@ public class BugsAndMiniGfx
 					findAny().orElse(null);
 			
 			switch (config.getBroadcaster()) {
-			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 				team = Teams.stream().filter(tm->tm.getTeamName4().equalsIgnoreCase(whatToProcess.split(",")[2].split("-")[0])).findAny().orElse(null);
 				break;
 			case Constants.TG20: case Constants.APLT20:
@@ -807,12 +807,12 @@ public class BugsAndMiniGfx
 			System.out.println(whatToProcess);
 			
 			switch (config.getBroadcaster().toUpperCase()) {
-			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.ACC: case Constants.TG20: case Constants.APLT20:
+			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.ACC: case Constants.PAK_U19: case Constants.TG20: case Constants.APLT20:
 			case Constants.AFG_SERIES:
 				inning = matchAllData.getMatch().getInning().stream().
 				filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
 				break;
-			case Constants.BAN_AFG_SERIES: case Constants.WCL: //case Constants.AFG_SERIES: case Constants.ACC:
+			case Constants.BAN_AFG_SERIES: case Constants.WCL: //case Constants.AFG_SERIES: case Constants.ACC: case Constants.PAK_U19:
 				inning = matchAllData.getMatch().getInning().stream().
 				filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[1])).findAny().orElse(null);
 				break;	
@@ -950,7 +950,7 @@ public class BugsAndMiniGfx
 	public String PopulateBugBody(int WhichSide, String whatToProcess,MatchAllData matchAllData) {
 		
 		switch (config.getBroadcaster().toUpperCase()) {
-		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SERIES:
+		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SERIES:
 			switch (whatToProcess.split(",")[0]) {
 			case "r":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Review_Bug$DataAll$Side" + WhichSide + "$TopGrp$txt_Header1"
@@ -973,6 +973,12 @@ public class BugsAndMiniGfx
 					break;
 				case Constants.AFG_SERIES:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$Select_Sponsor*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+					break;
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + "PAK" + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$base$img_base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
 					break;
 				}
 				
@@ -1015,7 +1021,14 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$Select_Sponsor$Cola*TEXTURE*IMAGE SET " + Constants.AFG_SERIES_SPONSOR2 +
 							"SuperCola" + "\0", print_writers);
 					break;
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + "PAK" + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$base$img_base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+					break;
 				}
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$Sponsor$Sponsor$Rectangle*ACTIVE SET 1\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$txt_Header*GEOM*TEXT SET SIXES - THIS MATCH\0", print_writers);
@@ -1064,7 +1077,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$base$img_base1*TEXTURE*IMAGE SET " 
 							+ Constants.BAN_AFG_SERIES_BASE1 + "EVENT" +"\0", print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$txt_Header"
+							+ "*GEOM*TEXT SET FOURS - THIS TOURNAMENT\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + "PAK" + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$base$img_base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 //					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$select_Sponsor*FUNCTION*Omo*vis_con SET 2\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$txt_Header*GEOM*TEXT SET FOURS - THIS TOURNAMENT\0", print_writers);
 					break;
@@ -1118,7 +1139,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$base$img_base1*TEXTURE*IMAGE SET " 
 							+ Constants.BAN_AFG_SERIES_BASE1 + "EVENT" +"\0", print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$txt_Header"
+							+ "*GEOM*TEXT SET SIXES - THIS TOURNAMENT\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + "PAK" + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$base$img_base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 //					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$POP_ALL$select_Sponsor*FUNCTION*Omo*vis_con SET 1\0", print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Tournament_Sixes$band$txt_Header*GEOM*TEXT SET SIXES - THIS TOURNAMENT\0", print_writers);
 					break;
@@ -1238,7 +1267,13 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02*TEXTURE*IMAGE SET "
 							+ Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -1286,7 +1321,13 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02*TEXTURE*IMAGE SET "
 							+ Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -1303,7 +1344,13 @@ public class BugsAndMiniGfx
 				if(matchAllData.getSetup().getMatchType().equalsIgnoreCase(CricketUtil.SUPER_OVER)) {
 					if(matchResult.contains("tied")) {
 						switch (config.getBroadcaster().toUpperCase()) {
-						case Constants.ACC:
+						case Constants.PAK_U19:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+								+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+								+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+							break;
+						case Constants.ACC: 
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 									+ Constants.ACC_FLAG + "TLogo" + "\0",print_writers);
 							break;
@@ -1329,7 +1376,13 @@ public class BugsAndMiniGfx
 							}
 							
 							switch (config.getBroadcaster().toUpperCase()) {
-							case Constants.ACC:
+							case Constants.PAK_U19:
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0",print_writers);
+								break;
+							case Constants.ACC: 
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 										+ Constants.ACC_FLAG + matchAllData.getMatch().getInning().get(1).getBatting_team().getTeamBadge() + "\0",print_writers);
 								break;
@@ -1342,7 +1395,13 @@ public class BugsAndMiniGfx
 							for(Team tm : cricketService.getTeams()) {
 								if(matchResult.contains(tm.getTeamName1())) {
 									switch (config.getBroadcaster().toUpperCase()) {
-									case Constants.ACC:
+									case Constants.PAK_U19:
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+											+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + tm.getTeamBadge() + "\0",print_writers);
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+											+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + tm.getTeamBadge() + "\0",print_writers);
+										break;
+									case Constants.ACC: 
 										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 												+ Constants.ACC_FLAG + tm.getTeamBadge() + "\0",print_writers);
 										break;
@@ -1367,7 +1426,13 @@ public class BugsAndMiniGfx
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02*TEXTURE*IMAGE SET "
 									+ Constants.BAN_AFG_SERIES_LOGO + "EVENT" + "\0",print_writers);
 							break;
-						case Constants.ACC:
+						case Constants.PAK_U19:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+								+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+								+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+							break;
+						case Constants.ACC: 
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 									+ Constants.ACC_FLAG + "TLogo" + "\0",print_writers);
 							break;
@@ -1389,7 +1454,13 @@ public class BugsAndMiniGfx
 									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02*TEXTURE*IMAGE SET "
 											+ Constants.BAN_AFG_SERIES_LOGO + tm.getTeamBadge() + "\0",print_writers);
 									break;
-								case Constants.ACC:
+								case Constants.PAK_U19:
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+										+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + tm.getTeamBadge() + "\0",print_writers);
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+										+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + tm.getTeamBadge() + "\0",print_writers);
+									break;
+								case Constants.ACC: 
 									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges*TEXTURE*IMAGE SET "
 											+ Constants.ACC_FLAG + tm.getTeamBadge() + "\0",print_writers);
 									break;
@@ -1420,7 +1491,7 @@ public class BugsAndMiniGfx
 								+ Constants.BAN_AFG_SERIES_BASE2 + "EVENT" + " \0",print_writers);
 					}
 					break;
-				case Constants.ACC:
+				case Constants.ACC: case Constants.PAK_U19:
 					if(bug.getSponsor() != null) {	
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 								+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + performanceBug.getSponsor() + " \0",print_writers);
@@ -1480,9 +1551,18 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges02*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$base$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$base$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$select_Flag*FUNCTION*Omo*vis_con SET 0\0",print_writers);
-					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " 
+							+ Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
 				case Constants.AFG_SERIES:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.AFG_SERIES_BADGES + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
@@ -1542,7 +1622,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges02*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$base$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$base$img_Base2*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE2 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$select_Flag*FUNCTION*Omo*vis_con SET 0\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -1618,7 +1706,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -1681,7 +1777,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2*TEXTURE*IMAGE SET "
 							+ Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -1735,7 +1839,13 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + team.getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + team.getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + team.getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + team.getTeamBadge() + "\0",print_writers);
 					break;
@@ -1761,7 +1871,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -1809,7 +1927,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2*TEXTURE*IMAGE SET "
 							+ Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -1845,7 +1971,7 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
 							+ "*GEOM*TEXT SET "+ "POWERPLAY" + "\0",print_writers);
 					break;
-				case Constants.AFG_SERIES: //case Constants.ACC:
+				case Constants.AFG_SERIES: //case Constants.ACC: case Constants.PAK_U19:
 					switch(matchAllData.getSetup().getMatchType()) {
 					case CricketUtil.ODI:
 						if(inning.getInningNumber()==1) {
@@ -1915,7 +2041,25 @@ public class BugsAndMiniGfx
 									+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + "EVENT" + " \0",print_writers);
 						}
 						break;
-					case Constants.ACC:
+					case Constants.PAK_U19:
+						if(bug.getSponsor() != null) {	
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + bug.getSponsor() + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + bug.getSponsor() + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + bug.getSponsor() + " \0",print_writers);
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + "PAK" + " \0",print_writers);
+						}
+						break;
+
+					case Constants.ACC: 
 						if(bug.getSponsor() != null) {	
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 									+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + bug.getSponsor() + " \0",print_writers);
@@ -1958,6 +2102,23 @@ public class BugsAndMiniGfx
 						}else {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 									+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + "EVENT" + " \0",print_writers);
+						}
+						break;
+					case Constants.PAK_U19:
+						if(bug.getSponsor() != null) {	
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + bug.getSponsor() + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + bug.getSponsor() + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + bug.getSponsor() + " \0",print_writers);
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + "PAK" + " \0",print_writers);
 						}
 						break;
 					case Constants.ACC:
@@ -2005,7 +2166,24 @@ public class BugsAndMiniGfx
 									+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + "EVENT" + " \0",print_writers);
 						}
 						break;
-					case Constants.ACC:
+					case Constants.PAK_U19:
+						if(bug.getSponsor() != null) {	
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + bug.getSponsor() + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + bug.getSponsor() + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + bug.getSponsor() + " \0",print_writers);
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + " \0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + " \0",print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + "PAK" + " \0",print_writers);
+						}
+						break;
+					case Constants.ACC: 
 						if(bug.getSponsor() != null) {	
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 									+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + bug.getSponsor() + " \0",print_writers);
@@ -2058,7 +2236,20 @@ public class BugsAndMiniGfx
 									+ "*TEXTURE*IMAGE SET "+ Constants.BAN_AFG_SERIES_LOGO + "EVENT" + "\0",print_writers);
 						}
 						break;
-					case Constants.ACC:
+					case Constants.PAK_U19:
+						if(bug.getSponsor() != null) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + bug.getSponsor() + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + bug.getSponsor() + "\0",print_writers);
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+						}
+						break;
+					case Constants.ACC: 
 						if(bug.getSponsor() != null) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
 									+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + bug.getSponsor() + "\0",print_writers);
@@ -2108,7 +2299,20 @@ public class BugsAndMiniGfx
 									+ "*TEXTURE*IMAGE SET "+ Constants.BAN_AFG_SERIES_LOGO + "EVENT" + "\0",print_writers);
 						}
 						break;
-					case Constants.ACC:
+					case Constants.PAK_U19:
+						if(bug.getSponsor() != null) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + bug.getSponsor() + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + bug.getSponsor() + "\0",print_writers);
+						}else {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + "EVENT" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+									+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + "PAK" + "\0",print_writers);
+						}
+						break;
+					case Constants.ACC: 
 						if(bug.getSponsor() != null) {
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
 									+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + bug.getSponsor() + "\0",print_writers);
@@ -2148,7 +2352,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -2229,7 +2441,13 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges02"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Single$All$BugLogo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -2280,7 +2498,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -2339,7 +2565,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
 							+ "*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base1"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$BandsAll$img_Base2"
+							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$Logo$img_Badges"
 							+ "*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + " \0",print_writers);
 					break;
@@ -5480,7 +5714,7 @@ public class BugsAndMiniGfx
 	public String populatePopupSubSideData(int WhichSide, String whatToProcess, MatchAllData matchAllData) {
 		
 		switch (config.getBroadcaster().toUpperCase()) {
-		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SERIES:
+		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SERIES:
 			switch (whatToProcess.split(",")[0]) {
 			case "Control_Shift_U_change_on":
 				
@@ -5494,7 +5728,7 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges02*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.ACC: case Constants.PAK_U19:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$select_Flag*FUNCTION*Omo*vis_con SET 0\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -5541,7 +5775,7 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges02*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_LOGO + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.ACC: case Constants.PAK_U19:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$select_Flag*FUNCTION*Omo*vis_con SET 0\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$POP_UP$Badge$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					break;
@@ -7208,14 +7442,14 @@ public class BugsAndMiniGfx
 				break;
 			}
 			break;
-		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.AFG_SERIES: case Constants.TEST_T20:
+		case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19: case Constants.AFG_SERIES: case Constants.TEST_T20:
 			switch (whatToProcess) {
 			case "Control_Alt_F3":
 				rowId = 0;
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select*FUNCTION*Omo*vis_con SET 3 \0",print_writers);
 				
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ACC:
+				case Constants.ACC: case Constants.PAK_U19:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$PhaseScores$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$PhaseScores$AllDataGrp$CardAll$Header$TeamNameGrp$"
@@ -7244,7 +7478,7 @@ public class BugsAndMiniGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select*FUNCTION*Omo*vis_con SET 2\0", print_writers);
 				
 				switch (config.getBroadcaster().toUpperCase()) {
-				case Constants.ACC:
+				case Constants.ACC: case Constants.PAK_U19:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Pointstable"
 							+ "$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + "TLogo_White" + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Pointstable$Header$txt_LastName"
@@ -7348,7 +7582,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$"
 							+ "txt_LastName*GEOM*TEXT SET " + inning.getBatting_team().getTeamName3() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDesign$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$"
+							+ "txt_LastName*GEOM*TEXT SET " + inning.getBatting_team().getTeamName1() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$"
@@ -7416,7 +7658,7 @@ public class BugsAndMiniGfx
 					}
 					
 					switch (config.getBroadcaster().toUpperCase()) {
-					case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+					case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row"
 								+ row_ids + "$RowAnimation$Select_Star*FUNCTION*Omo*vis_con SET 0 \0",print_writers);
 						break;
@@ -7664,6 +7906,10 @@ public class BugsAndMiniGfx
 							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row" + row_ids + 
 									"$RowAnimation$Select" + cont_name + "$img_Text2*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_TEXT2 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
 							break;
+						case Constants.PAK_U19:
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row" + row_ids + 
+									"$RowAnimation$Select" + cont_name + "$img_Base2*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + "\0",print_writers);
+							break;
 						}
 						
 						switch (config.getBroadcaster().toUpperCase()) {
@@ -7707,7 +7953,7 @@ public class BugsAndMiniGfx
 //						}
 						
 						switch (config.getBroadcaster().toUpperCase()) {
-						case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC:
+						case Constants.BAN_AFG_SERIES: case Constants.WCL: case Constants.ACC: case Constants.PAK_U19:
 							if (bc.getStatus().toUpperCase().equalsIgnoreCase(CricketUtil.OUT)) {
 								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row"
 											+ row_ids + "$RowAnimation$Select" + cont_name + "$txt_Star*ACTIVE SET 0 \0",print_writers);
@@ -7745,7 +7991,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$txt_LastName"
 							+ "*GEOM*TEXT SET " + player.getFull_name() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDesign$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + team.getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_FLAG + team.getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$txt_LastName"
+							+ "*GEOM*TEXT SET " + player.getTicker_name() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bating$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + team.getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Header$TeamNameGrp$txt_LastName"
@@ -7787,6 +8041,10 @@ public class BugsAndMiniGfx
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row" + row_id + 
 								"$RowAnimation$Select" + con_name + "$txt_PlayerName*GEOM*TEXT SET " + getOrdinalMatch(gf.getMatchNumber()).toUpperCase() + " T20I" + "\0",print_writers);
 						
+						break;
+					case Constants.PAK_U19:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row" + row_id + 
+								"$RowAnimation$Select" + con_name + "$img_Base2*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + team.getTeamBadge() + "\0",print_writers);
 						break;
 					case Constants.AFG_SERIES:
 						if(gf.getMatchIdent().contains("FINAL")) {
@@ -7885,7 +8143,15 @@ public class BugsAndMiniGfx
 			        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$"
 				    		+ "txt_LastName*GEOM*TEXT SET " + player.getFull_name() + "\0", print_writers);
 			        break;
-			    case Constants.ACC:
+			    case Constants.PAK_U19:
+			    	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
+			        		+ Constants.PAK_U19_FLAG + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDesign$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + team.getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$"
+				    		+ "txt_LastName*GEOM*TEXT SET " + player.getTicker_name() + "\0", print_writers);
+					break;
+			    case Constants.ACC: 
 			        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
 			        		+ Constants.ACC_FLAG + team.getTeamBadge() + "\0", print_writers);
 			        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$"
@@ -7971,6 +8237,7 @@ public class BugsAndMiniGfx
 				                		+ "$RowAnimation$Select$Dehighlight$txt_PlayerName*GEOM*TEXT SET " + getOrdinalMatch(h2h.getMatchFileName().replace(".json", "")).toUpperCase() + " T20I" 
 				                		+ "\0", print_writers);
 				                break;
+
 				            case Constants.AFG_SERIES:
 				            	if(h2h.getMatchFileName().replace(".json", "").contains("FINAL")) {
 				            		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Data$DataGrp$Row" + row_no 
@@ -8176,6 +8443,10 @@ public class BugsAndMiniGfx
 			                    		+ "$RowAnimation$Select$Highlight$txt_PlayerName*GEOM*TEXT SET " + getOrdinalMatch(matchAllData.getMatch().getMatchFileName().replace(".json", "")).toUpperCase() 
 			                    		+ " T20I" + "\0", print_writers);
 			                    break;
+			                case Constants.PAK_U19:
+			                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side"+ WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Data$DataGrp$Row" + row_no 
+			                    		+ "$RowAnimation$Select$Dehighlight$img_Base2*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + team.getTeamBadge() + "\0", print_writers);
+								break;
 			                case Constants.AFG_SERIES:
 			                	if(matchAllData.getMatch().getMatchFileName().replace(".json", "").contains("FINAL")) {
 				            		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Data$DataGrp$Row" + row_no 
@@ -8391,7 +8662,15 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$txt_LastName"
 							+ "*GEOM*TEXT SET " + inning.getBowling_team().getTeamName3() + "\0",print_writers);
 					break;
-				case Constants.ACC:
+				case Constants.PAK_U19:
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDesign$img_Base1*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_BASE1 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
+							+ Constants.PAK_U19_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$"
+							+ "txt_LastName*GEOM*TEXT SET " + inning.getBowling_team().getTeamName1() + "\0",print_writers);
+					break;
+				case Constants.ACC: 
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$img_Logo*TEXTURE*IMAGE SET "
 							+ Constants.ACC_FLAG + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side1$Select$Bowling$AllDataGrp$CardAll$Header$TeamNameGrp$"
@@ -8522,6 +8801,11 @@ public class BugsAndMiniGfx
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bowling$AllDataGrp$CardAll$Data$DataGrp$Row" + rows_id + 
 								"$RowAnimation$Select" + cont_names + "$img_Text2*TEXTURE*IMAGE SET " + Constants.BAN_AFG_SERIES_TEXT2 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
 						break;
+					case Constants.PAK_U19:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini$Side" + WhichSide + "$Select$Bating$AllDataGrp$CardAll$Data$DataGrp$Row" + rows_id + 
+								"$RowAnimation$Select" + cont_names + "$img_Base2*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBowling_team().getTeamBadge() + "\0",print_writers);
+						break;	
+						
 					}
 					
 					switch (config.getBroadcaster().toUpperCase()) {

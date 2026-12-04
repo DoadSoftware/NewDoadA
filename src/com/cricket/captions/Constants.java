@@ -71,6 +71,16 @@ public class Constants
 	public final static String ACC_PHOTO_PATH = "\\c\\Images\\ACC\\Photos\\";
 	public final static String ACC_ICONS = "IMAGE*/Default/Essentials/Icons/";
 	
+	public final static String PAK_U19 = "PAK_U19";
+	public final static String PAK_U19_FLAG = "IMAGE*/Default/Essentials/Badges/";
+	public final static String PAK_U19_LOCAL_PHOTO_PATH = "C:\\\\Images\\\\PAK_U19\\\\Photos\\\\";
+	public final static String PAK_U19_PHOTO_PATH = "\\c\\Images\\PAK_U19\\Photos\\";
+	public final static String PAK_U19_ICONS = "IMAGE*/Default/Essentials/Icons/";
+	public final static String PAK_U19_BASE1 = "IMAGE*/Default/Essentials/Base1/";
+	public final static String PAK_U19_TEXT1 = "IMAGE*/Default/Essentials/Text1/";
+	public final static String PAK_U19_BASE2 = "IMAGE*/Default/Essentials/Base2/";
+	public final static String PAK_U19_TEXT2 = "IMAGE*/Default/Essentials/Text2/";
+	
 	public final static String AFG_SL_SERIES = "AFG_SL_SERIES";
 	public final static String AFG_SL_SERIES_LOGO = "IMAGE*/Default/Assets/Logos/";
 	public final static String AFG_SL_SERIES_LOGO_BW = "IMAGE*/Default/Assets/Logos_BW/";

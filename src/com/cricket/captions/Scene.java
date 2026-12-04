@@ -84,7 +84,7 @@ public class Scene
 				break;	
 			}
 			break;
-		case Constants.BAN_AFG_SERIES: case Constants.ACC: case Constants.WCL:
+		case Constants.BAN_AFG_SERIES: case Constants.ACC: case Constants.PAK_U19: case Constants.WCL:
 			switch (whatToProcess) {
 			case "FULL-FRAMERS":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER SET_OBJECT SCENE*/Default/FullFrames\0", print_writers);

@@ -429,8 +429,8 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 			switch(dataToProcess) {
 			case 'F1':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
-				case 'AFG_SERIES': case 'ILT20':
+				case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
+				case 'AFG_SERIES': case 'ILT20': 
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
@@ -441,7 +441,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 				break;
 			case 'F4': case 'Shift_K':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
+				case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
 				case 'AFG_SERIES': case 'ILT20':
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
@@ -458,14 +458,14 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					addItemsToList(dataToProcess,null);
 					break;	
 				}
 				break;
 			case 'h':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					dataToProcess = dataToProcess + ',' + document.getElementById('which_inning').value;
 					processCricketProcedures("POPULATE-GRAPHICS", dataToProcess);
 					break;
@@ -477,7 +477,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 				break;
 			case 'Control_p':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					addItemsToList(dataToProcess,null);
 					break;
 				default:
@@ -560,7 +560,7 @@ function processUserSelectionData(whatToProcess,dataToProcess)
 				break;
 			case 'Alt_F7':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					addItemsToList(dataToProcess,null);
 					break;
 				default:
@@ -1537,7 +1537,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				header_text.innerHTML =  'INFOBAR IDENT';
 				
 				switch($('#selected_broadcaster').val().toUpperCase()) {
-				case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'AFG_SERIES': case 'TEST_T20':
+				case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'AFG_SERIES': case 'TEST_T20':
 					select = document.createElement('select');
 					select.id = select.name = 'selectIdentInfo';
 				
@@ -1840,7 +1840,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					break;
 			}
 			switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL':  case 'ACC': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
+				case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL':  case 'ACC': case 'PAK_U19': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
 				case 'AFG_SERIES': case 'TEST_T20': case 'ILT20':
 				select = document.createElement('select');
 				select.id = 'selectPlayerName';
@@ -2032,7 +2032,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					}
 					
 					break;
-				case 'ACC':		
+				case 'ACC': case 'PAK_U19':		
 				
 					option = document.createElement('option');
 					option.value = 'YOUTHODI';
@@ -2109,7 +2109,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					break;
 				case 'Control_3':
 					switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'ACC':
+					case 'ACC': case 'PAK_U19':
 						select = document.createElement('select');
 						select.id = 'selectImage';
 						select.name = select.id;
@@ -2180,7 +2180,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			}
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
+			case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20':
 			case 'AFG_SERIES': case 'TEST_T20': case 'ILT20':
 				select = document.createElement('select');
 				select.id = 'selectPlayerName';
@@ -2359,7 +2359,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						break;
 					}
 					break;
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					
 					option = document.createElement('option');
 					option.value = 'YOUTHODI';
@@ -2425,7 +2425,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					break;
 				case 'Control_8':
 					switch($('#selected_broadcaster').val().toUpperCase()){
-					case 'ACC':
+					case 'ACC': case 'PAK_U19':
 						select = document.createElement('select');
 						select.id = 'selectImage';
 						select.name = select.id;
@@ -2586,7 +2586,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			switch(whatToProcess){
 			case 'Shift_F11':
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					select = document.createElement('select');
 					select.id = 'selectImageType';
 					select.name = select.id;
@@ -2665,13 +2665,13 @@ function addItemsToList(whatToProcess,dataToProcess)
 					break;
 				}
 				break;
-			case 'BAN_AFG_SERIES': case 'WCL': case 'ACC':
+			case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19':
 				select = document.createElement('select');
 				select.id = 'selectMiddle';
 				select.name = select.id;
 				
 				switch($('#selected_broadcaster').val().toUpperCase()) {
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					option = document.createElement('option');
 					option.value = 'TOURNAMENT';
 					option.text = 'TLogo';
@@ -2715,7 +2715,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				cellCount = cellCount + 1;
 								
 				switch($('#selected_broadcaster').val().toUpperCase()){	
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					select = document.createElement('select');
 					select.id = 'selectRightBottom';
 					select.name = select.id;
@@ -3082,7 +3082,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			
 		case 'Alt_2':
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'BAN_AFG_SERIES': case 'WCL': case 'ACC':
+			case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19':
 				header_text.innerHTML = 'INFOBAR - MIDDLE';
 				
 				select = document.createElement('select');
@@ -3091,13 +3091,13 @@ function addItemsToList(whatToProcess,dataToProcess)
 				
 				option = document.createElement('option');
 				option.value = 'LIVE_FROM';
-				option.text = 'LIVE FROM OMAN';
+				option.text = 'LIVE FROM';
 				select.appendChild(option);
 				
-				option = document.createElement('option');
+				/*option = document.createElement('option');
 				option.value = 'LIVE_FROM_SHARJHA';
 				option.text = 'LIVE FROM SHARJAH';
-				select.appendChild(option);
+				select.appendChild(option);*/
 				
 				option = document.createElement('option');
 				option.value = 'MATCH_IDENT';
@@ -3105,7 +3105,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				select.appendChild(option); 
 					
 				switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					option = document.createElement('option');
 					option.value = 'TOURNAMENT';
 					option.text = 'TLOGO';
@@ -3746,7 +3746,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				select.appendChild(option);
 				
 				break;
-			case 'BCCI': case 'TRI_SERIES': case 'ACC': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20': case 'ILT20':
+			case 'BCCI': case 'TRI_SERIES': case 'ACC': case 'PAK_U19': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20': case 'ILT20':
 				select = document.createElement('select');
 				select.id = 'selectRightBottom';
 				select.name = select.id;
@@ -3789,7 +3789,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					});
 					
 					break;
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					/*option = document.createElement('option');
 					option.value = 'EXTRAS';
 					option.text = 'Extras';
@@ -3920,7 +3920,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.id = 'selectRightSection';
 			select.name = select.id;
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES':
+			case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES':
 			case 'TEST_T20': case 'ILT20':
 				switch($('#selected_broadcaster').val().toUpperCase()){
 					case 'AFG_SERIES': case 'TEST_T20':
@@ -3961,7 +3961,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						  select.appendChild(option);
 						});
 						break;
-					case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'AFG_SERIES': case 'TEST_T20':
+					case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'AFG_SERIES': case 'TEST_T20':
 						const dropdown = [
 						  { value: 'BLANK', text: 'Blank' },
 						  { value: 'BOUNDARY', text: 'Boundaries' },
@@ -3973,7 +3973,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						];
 						
 						switch($('#selected_broadcaster').val().toUpperCase()){
-						case 'ACC':
+						case 'ACC': case 'PAK_U19':
 							session_match.match.inning.forEach(function(inn){
 								if(inn.isCurrentInning == 'YES' && inn.inningNumber == 2){
 									dropdown.push(
@@ -4128,7 +4128,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.name = select.id;
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){	
-			case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES':
+			case 'BCCI': case 'TRI_SERIES': case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES':
 			case 'TEST_T20': case 'ILT20':
 				switch($('#selected_broadcaster').val().toUpperCase()){
 					case 'TEST_T20':
@@ -4284,7 +4284,46 @@ function addItemsToList(whatToProcess,dataToProcess)
 					  select.appendChild(option);
 					});
 					break;
-				 case 'ACC':
+				case 'PAK_U19':
+					const dropdown2 = [
+					  { value: 'BLANK', text: 'Blank' },
+					  { value: 'Ident', text: 'Ident' },
+					  { value: 'FreeText', text: 'FreeText' },
+					  { value: 'Commentators', text: 'Commentators' },
+					  { value: 'FreeTextDb', text: 'FreeText DB' },
+					  { value: 'TIMELINE', text: 'TimeLine' },
+					  { value: 'Sponsor', text: 'Sponsor' },
+					  /*{ value: 'BatMileStone', text: 'Batter MileStone' },
+					  { value: 'BallMileStone', text: 'Bowler MileStone' },*/
+					  { value: 'BatsmanTimeLine', text: 'Batter TimeLine' },
+					  { value: 'BowlerTimeLine', text: 'Bowler TimeLine' },
+					  /*{ value: 'PHASE_WISE_SCORE', text: 'PhaseWise Score' },
+					  { value: 'PHASE_WISE_RUNRATE', text: 'PhaseWise RunRate' },
+					  { value: 'INNINGSBUILDER', text: 'Player Innings Builder' },
+					  { value: 'BATSMANBOUNDARY', text: 'BATSMAN BOUNDARY' },*/
+					];
+
+					session_match.match.inning.forEach(function(inn){
+						if(inn.isCurrentInning == 'YES' && inn.inningNumber == 2){
+							dropdown2.push(
+							    { value: 'BIG_EQUATION', text: 'Big Equation'},
+								{ value: 'DLS', text: 'DLS' }
+							);
+						}if(inn.isCurrentInning == 'YES' && inn.inningNumber == 1){
+							dropdown2.push(
+							    { value: 'PROJECTED', text: 'projected'}
+							);
+						}
+					});
+
+					dropdown2.forEach(({ value, text }) => {
+					  const option = document.createElement('option');
+					  option.value = value;
+					  option.text = text;
+					  select.appendChild(option);
+					});
+					break;
+				 case 'ACC': 
 					const dropdown1 = [
 					  { value: 'BLANK', text: 'Blank' },
 					  { value: 'Ident', text: 'Ident' },
@@ -5420,7 +5459,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					    select.appendChild(option);
 					});
 					break;	
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					
 					option = document.createElement('option');
 					option.value = 'YOUTHODI';
@@ -5809,7 +5848,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					option.text = 'TEST MATCHES';
 					select.appendChild(option);
 					break;
-				case 'ACC':
+				case 'ACC': case 'PAK_U19':
 					
 					option = document.createElement('option');
 					option.value = 'YOUTHODI';
@@ -6775,7 +6814,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			break;
 		case 'Control_y':
 			switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'BAN_AFG_SERIES': case 'WCL': //case 'AFG_SERIES': case 'ACC':
+				case 'BAN_AFG_SERIES': case 'WCL': //case 'AFG_SERIES': case 'ACC': case 'PAK_U19':
 					header_text.innerHTML = 'POWERPLAY';
 	
 					select = document.createElement('select');
@@ -7102,10 +7141,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 			option.text = 'Boundary';
 			select.appendChild(option);
 			
-			option = document.createElement('option');
+			/*option = document.createElement('option');
 			option.value = 'boundary_percent';
 			option.text = 'Boundary %';
-			select.appendChild(option);
+			select.appendChild(option);*/
 			
 			select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
 			row.insertCell(cellCount).appendChild(select);
@@ -7180,10 +7219,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 			option.text = 'Economy';
 			select.appendChild(option);
 			
-			option = document.createElement('option');
+			/*option = document.createElement('option');
 			option.value = 'dot_percent';
 			option.text = 'Dot Ball %';
-			select.appendChild(option);
+			select.appendChild(option);*/
 			
 			select.setAttribute('onchange',"setDropdownOptionToSelectOptionArray(this, 1)");
 			row.insertCell(cellCount).appendChild(select);
@@ -7493,7 +7532,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.appendChild(option);
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'ACC': 
+			case 'ACC': case 'PAK_U19': 
 				break;
 			default:
 				option = document.createElement('option');
