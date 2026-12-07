@@ -3761,10 +3761,10 @@ function addItemsToList(whatToProcess,dataToProcess)
 				option.text = 'Bowling End';
 				select.appendChild(option);
 				
-				option = document.createElement('option');
+				/*option = document.createElement('option');
 				option.value = 'BOWLER_REPLACE';
 				option.text = 'Bowler Replace';
-				select.appendChild(option);
+				select.appendChild(option);*/
 				
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'TRI_SERIES': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES': case 'TEST_T20': case 'ILT20':
@@ -3790,6 +3790,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					
 					break;
 				case 'ACC': case 'PAK_U19':
+					
 					/*option = document.createElement('option');
 					option.value = 'EXTRAS';
 					option.text = 'Extras';
@@ -6814,7 +6815,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			break;
 		case 'Control_y':
 			switch($('#selected_broadcaster').val().toUpperCase()){
-				case 'BAN_AFG_SERIES': case 'WCL': //case 'AFG_SERIES': case 'ACC': case 'PAK_U19':
+				case 'BAN_AFG_SERIES': case 'WCL': case 'ACC': case 'PAK_U19': //case 'AFG_SERIES': 
 					header_text.innerHTML = 'POWERPLAY';
 	
 					select = document.createElement('select');
@@ -7877,7 +7878,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 			select.appendChild(option);
 			
 			switch($('#selected_broadcaster').val().toUpperCase()){
-			case 'AFG_SERIES': case 'TEST_T20':
+			case 'AFG_SERIES': case 'TEST_T20': case 'PAK_U19':
 				break;
 			default:
 				switch(whatToProcess) {

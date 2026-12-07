@@ -423,7 +423,7 @@ public class InfobarGfx
 							populateSection2(print_writers, matchAllData, 1);
 							populateCurrentBatsmen(print_writers, matchAllData, 1, 1);
 							populateInfobarBowler(1, 1, print_writers, matchAllData);
-							//populateSection3(print_writers, matchAllData, 1);
+							//populateSection3(print_writers, matchAllData, 1,1);
 							
 							if(infobar.getLast_section5() != null && !infobar.getLast_section5().isEmpty()) {
 								populateSection5(print_writers, matchAllData, 1);
@@ -993,6 +993,10 @@ public class InfobarGfx
 				break;
 			case Constants.PAK_U19:
 				//base
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$All$Base$HomeTeamBase$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.PAK_U19_BASE1+  inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$All$Base$AwayTeamBase$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.PAK_U19_BASE1+  inning.getBowling_team().getTeamBadge() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$BattingBadge$leftframe$img_Base1*TEXTURE*IMAGE SET " 
 						+ Constants.PAK_U19_BASE1+  inning.getBatting_team().getTeamBadge() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$BowlingBadge$leftframe$img_Base1*TEXTURE*IMAGE SET " 
@@ -5244,7 +5248,7 @@ public class InfobarGfx
 		case Constants.ACC: case Constants.PAK_U19:
 			if(infobar.getLast_bowler() != null && infobar.getLast_bowler().getPlayerId() != bowlingCard.getPlayerId()) {
 				populateBowlersData(false, print_writers, 2, 1, matchAllData);
-				populateSection3(print_writers, matchAllData, 2, 1);
+				populateSection3(print_writers, matchAllData, 2, 2);
 				
 				if(infobar.getInfobar_status().equalsIgnoreCase("INFOBAR")) {
 					this_animation.processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$Bowler$Change", "START");

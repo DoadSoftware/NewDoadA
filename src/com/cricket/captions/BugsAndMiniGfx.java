@@ -807,7 +807,7 @@ public class BugsAndMiniGfx
 			System.out.println(whatToProcess);
 			
 			switch (config.getBroadcaster().toUpperCase()) {
-			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.ACC: case Constants.PAK_U19: case Constants.TG20: case Constants.APLT20:
+			case Constants.TRI_SERIES:  case Constants.MT20: case Constants.TG20: case Constants.APLT20:
 			case Constants.AFG_SERIES:
 				inning = matchAllData.getMatch().getInning().stream().
 				filter(inn -> inn.getInningNumber() == Integer.valueOf(whatToProcess.split(",")[2])).findAny().orElse(null);
@@ -1971,9 +1971,50 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
 							+ "*GEOM*TEXT SET "+ "POWERPLAY" + "\0",print_writers);
 					break;
-				case Constants.AFG_SERIES: //case Constants.ACC: case Constants.PAK_U19:
+				case Constants.ACC: case Constants.PAK_U19:
 					switch(matchAllData.getSetup().getMatchType()) {
-					case CricketUtil.ODI:
+					case CricketUtil.ODI: case CricketUtil.OD: 
+						if(inning.getInningNumber()==1) {
+							phaseWiseScore = IndexController.MatchStats.getHomeFirstPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getHomeFirstPowerPlay().getTotalWickets()+","+
+											 IndexController.MatchStats.getHomeSecondPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getHomeSecondPowerPlay().getTotalWickets()+","
+											 +IndexController.MatchStats.getHomeThirdPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getHomeThirdPowerPlay().getTotalWickets();
+						}else if(inning.getInningNumber()==2) {
+							phaseWiseScore = IndexController.MatchStats.getAwayFirstPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getAwayFirstPowerPlay().getTotalWickets()+","+
+									 IndexController.MatchStats.getAwaySecondPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getAwaySecondPowerPlay().getTotalWickets()+","
+									 +IndexController.MatchStats.getAwayThirdPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getAwayThirdPowerPlay().getTotalWickets();
+						}
+						
+						
+						if(whatToProcess.split(",")[2].equalsIgnoreCase("p1")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
+									+ "*GEOM*TEXT SET " + "POWERPLAY 1" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$group$"
+									+ "Info04*GEOM*TEXT SET " + phaseWiseScore.split(",")[0] + "\0",print_writers);
+							
+						}else if(whatToProcess.split(",")[2].equalsIgnoreCase("p2")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
+									+ "*GEOM*TEXT SET " + "POWERPLAY 2" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$group$"
+									+ "Info04*GEOM*TEXT SET " + phaseWiseScore.split(",")[1] + "\0",print_writers);
+							
+						}else if(whatToProcess.split(",")[2].equalsIgnoreCase("p3")) {
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
+									+ "*GEOM*TEXT SET " + "POWERPLAY 3" + "\0",print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$group$"
+									+ "Info04*GEOM*TEXT SET " + phaseWiseScore.split(",")[2] + "\0",print_writers);	
+						}
+						break;
+					default:
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$Info03"
+								+ "*GEOM*TEXT SET " + "POWERPLAY" + "\0",print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Bugs$Side" + WhichSide + "$Select$Double$All$DataGrpAll$PlayerNameGrp$group$"
+								+ "Info04*GEOM*TEXT SET " + CricketFunctions.getPowerPlayScore(inning, inning.getInningNumber(), "-", matchAllData) + "\0",print_writers);
+						break;
+					}
+					break;
+				case Constants.AFG_SERIES: 
+					switch(matchAllData.getSetup().getMatchType()) {
+					case CricketUtil.ODI: 
 						if(inning.getInningNumber()==1) {
 							phaseWiseScore = IndexController.MatchStats.getHomeFirstPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getHomeFirstPowerPlay().getTotalWickets()+","+
 											 IndexController.MatchStats.getHomeSecondPowerPlay().getTotalRuns()+"-"+IndexController.MatchStats.getHomeSecondPowerPlay().getTotalWickets()+","

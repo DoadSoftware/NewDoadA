@@ -8,7 +8,7 @@
 
     <groupId>NewDoadA</groupId>
     <artifactId>NewDoadA</artifactId>
-    <version>1.370</version>
+    <version>1.372</version>
     <packaging>war</packaging>
     <name>NewDoadA</name>
 
@@ -31,7 +31,7 @@
         <dependency>
             <groupId>com.cricket</groupId>
             <artifactId>NewCricketLibrary</artifactId>
-            <version>4.66</version>
+            <version>4.67</version>
         </dependency>
 
         <!-- JSoup -->
