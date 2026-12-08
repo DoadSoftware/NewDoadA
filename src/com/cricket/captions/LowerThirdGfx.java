@@ -3454,13 +3454,13 @@ public class LowerThirdGfx
 				}else {
 					if(hundred != "-") {
 						lowerThird = new LowerThird(CricketFunctions.getbattingstyle(player.getBattingStyle(),
-								CricketUtil.FULL, true, false).toUpperCase(), tournament.getPlayer().getFirstname(), surName,"THIS SEASON", "", "", 2,"",teamName,
+								CricketUtil.FULL, true, false).toUpperCase(), tournament.getPlayer().getFirstname(), surName,"THIS TOURNAMENT", "", "", 2,"",teamName,
 								new String[]{"MATCHES", "RUNS", "50s / 100s", "STRIKE RATE", "BEST"},new String[]{String.valueOf(tournament.getMatches()), 
 								String.format("%,d\n", tournament.getRuns()), fifties + " / " + hundred,bat_sr,best},null,null,
 								new String[] {"-165","-80","7","92","176"});
 					}else {
 						lowerThird = new LowerThird(CricketFunctions.getbattingstyle(player.getBattingStyle(),
-								CricketUtil.FULL, true, false).toUpperCase(), tournament.getPlayer().getFirstname(), surName,"THIS SEASON", "", "", 2,"",teamName,
+								CricketUtil.FULL, true, false).toUpperCase(), tournament.getPlayer().getFirstname(), surName,"THIS TOURNAMENT", "", "", 2,"",teamName,
 								new String[]{"MATCHES", "RUNS", "30s/50s", "STRIKE RATE", "BEST"},new String[]{String.valueOf(tournament.getMatches()), 
 								String.format("%,d\n", tournament.getRuns()), thirty + " / " + fifties,bat_sr,best},null,null,
 								new String[] {"-165","-80","7","92","176"});
@@ -3545,7 +3545,7 @@ public class LowerThirdGfx
 							new String[] {"-165","-80","9","97","176"});
 				}else {
 					lowerThird = new LowerThird(CricketFunctions.getbowlingstyle(player.getBowlingStyle()).toUpperCase(), tournament.getPlayer().getFirstname(), 
-							surName,"THIS SERIES", "", "", 2,"",teamName,new String[]{"MATCHES", "WICKETS", "3WI/5WI", "ECONOMY", "BEST"},
+							surName,"THIS TOURNAMENT", "", "", 2,"",teamName,new String[]{"MATCHES", "WICKETS", "3WI/5WI", "ECONOMY", "BEST"},
 							new String[]{String.valueOf(tournament.getMatches()),String.valueOf(tournament.getWickets()),
 									(tournament.getThreeWicketHaul() == 0 && tournament.getFiveWicketHaul() == 0 ? "-" : (tournament.getThreeWicketHaul() != 0 ? String.valueOf(tournament.getThreeWicketHaul()) : "-") + "/" + 
 											(tournament.getFiveWicketHaul() != 0 ? String.valueOf(tournament.getFiveWicketHaul()) : "-")),economy,best},null,null,
