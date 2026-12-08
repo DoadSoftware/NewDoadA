@@ -28732,6 +28732,14 @@ public class ALL_FF
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide + "$PointsTable$Row" + rowId + 
 						"$Player_Data$select_PlayerDataType*FUNCTION*Omo*vis_con SET " + omo + "\0", print_writers);
 				
+				if(leagueTable.getLeagueTeams().get(i).getQualifiedStatus().toUpperCase().trim().equalsIgnoreCase("Q")) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide + "$PointsTable$Row" + rowId + 
+							containerName + "$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+				}else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide + "$PointsTable$Row" + rowId + 
+							containerName + "$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+				}
+				
 				for(Team team : Teams) {
 					if(team.getTeamName4().equalsIgnoreCase(leagueTable.getLeagueTeams().get(i).getTeamName())) {
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Fullframes$All$RightPanel$Main$Side" + WhichSide + "$PointsTable$Row" + rowId + 

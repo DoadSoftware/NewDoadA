@@ -445,7 +445,7 @@ public class LowerThirdGfx
 			break;
 		}
 		PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
-		return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+		return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 	}
 	
 	public String populateBowlerSpeed(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, JsonMappingException, JsonProcessingException
@@ -488,7 +488,7 @@ public class LowerThirdGfx
 			
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -510,12 +510,33 @@ public class LowerThirdGfx
 		PlayersList = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? matchAllData.getSetup().getHomeSquad() : matchAllData.getSetup().getAwaySquad());
 		team = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? matchAllData.getSetup().getHomeTeam() :matchAllData.getSetup().getAwayTeam());
 	
-		lowerThird = new LowerThird("", "", "","", "","", 2, "","",null,null,null,null,null);
+		lowerThird = new LowerThird("", "", "","", "","", 2, "",team.getTeamBadge(),null,null,null,null,null);
 		
-		HideAndShowL3rdSubStrapContainers(WhichSide);
-		setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-
-		return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+		PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
+		switch(config.getBroadcaster()) {
+		case Constants.ILT20:
+			if(matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() || 
+				matchAllData.getSetup().getAwayTeamId() == inning.getBowlingTeamId()) {
+				List<Player> plyr = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? 
+						matchAllData.getSetup().getHomeSubstitutes() : matchAllData.getSetup().getAwaySubstitutes());
+				
+				for(Player ply : plyr) {
+					for(BowlingCard boc : inning.getBowlingCard()) {
+						if(ply.getPlayerId() == boc.getPlayerId()) {
+							PlayersList.add(ply);
+							break;
+						}
+					}
+				}
+			}
+			break;
+		default:
+			HideAndShowL3rdSubStrapContainers(WhichSide);
+			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
+			break;
+		}
+		
+		return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 	}
 	
 	public String PopulateBatBallGriff(String whatToProcess,int WhichSide,MatchAllData matchAllData) throws InterruptedException, StreamReadException, DatabindException, FileNotFoundException, IOException
@@ -586,7 +607,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowGriffSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,l3griff.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -652,7 +673,7 @@ public class LowerThirdGfx
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 				break;
 			}	
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -727,7 +748,7 @@ public class LowerThirdGfx
 				break;
 			}
 
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -880,7 +901,7 @@ public class LowerThirdGfx
 				break;
 			}
 
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -965,7 +986,7 @@ public class LowerThirdGfx
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 				break;
 			}
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1100,7 +1121,7 @@ public class LowerThirdGfx
 				break;
 			}
 			
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1174,7 +1195,7 @@ public class LowerThirdGfx
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 				break;
 			}
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1233,7 +1254,7 @@ public class LowerThirdGfx
 			
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1419,7 +1440,7 @@ public class LowerThirdGfx
 				break;
 			}
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1593,7 +1614,7 @@ public class LowerThirdGfx
 				break;
 			}
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1775,7 +1796,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -1828,7 +1849,7 @@ public class LowerThirdGfx
 //				setPositionOfLT(whatToProcess,whichSide,config,lowerThird.getNumberOfSubLines());
 				break;
 			}
-			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -2073,7 +2094,7 @@ public class LowerThirdGfx
 //				HideAndShowL3rdSubStrapContainers(WhichSide);
 //				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-				return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+				return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 			} else {
 				return status;
 			}
@@ -2715,7 +2736,7 @@ public class LowerThirdGfx
 				HideAndShowL3rdSubStrapContainers(WhichSide);
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-				return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+				return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 			} else {
 				return status;
 			}
@@ -2785,7 +2806,7 @@ public class LowerThirdGfx
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 //			setPositionOfLT(lowerThird.getNumberOfSubLines(), WhichSide, 4,print_writers, config);
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -2857,7 +2878,7 @@ public class LowerThirdGfx
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 //			setPositionOfLT(lowerThird.getNumberOfSubLines(), WhichSide, 4,print_writers, config);
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -2902,7 +2923,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -2965,7 +2986,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3054,7 +3075,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3160,7 +3181,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3214,7 +3235,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3257,7 +3278,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3299,7 +3320,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3550,7 +3571,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3657,7 +3678,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3751,7 +3772,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3846,7 +3867,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3906,7 +3927,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -3959,7 +3980,7 @@ public class LowerThirdGfx
 				PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 				HideAndShowL3rdSubStrapContainers(WhichSide);
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 			} else {
 				return status;
 			}
@@ -4157,7 +4178,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -4206,7 +4227,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -4720,7 +4741,7 @@ public class LowerThirdGfx
 				PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 				HideAndShowL3rdSubStrapContainers(WhichSide);
 				setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 			} else {
 				return status;
 			}
@@ -4861,7 +4882,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -4962,7 +4983,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5074,7 +5095,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5135,7 +5156,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5202,7 +5223,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5404,7 +5425,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5689,7 +5710,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -5785,7 +5806,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], whichSide);
 			HideAndShowL3rdSubStrapContainers(whichSide);
 			setPositionOfLT(whatToProcess,whichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0], matchAllData);
 		}else {
 			return status;
 		}
@@ -5915,7 +5936,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], whichSide);
 			HideAndShowL3rdSubStrapContainers(whichSide);
 			setPositionOfLT(whatToProcess,whichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0], matchAllData);
 		}else {
 			return status;
 		}
@@ -6097,7 +6118,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], whichSide);
 			HideAndShowL3rdSubStrapContainers(whichSide);
 			setPositionOfLT(whatToProcess,whichSide,config,lowerThird.getNumberOfSubLines());
-			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0], matchAllData);
 		}else {
 			return status;
 		}
@@ -6152,7 +6173,7 @@ public class LowerThirdGfx
 					break;
 				}
 				
-				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+				return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 			}else {
 				return status;
 			}
@@ -6200,7 +6221,7 @@ public class LowerThirdGfx
 		status = PopulateL3rdHeader(whatToProcess.split(",")[0],WhichSide);
 		if(status == Constants.OK) {
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -6662,7 +6683,7 @@ public class LowerThirdGfx
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -6737,7 +6758,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -6860,7 +6881,7 @@ public class LowerThirdGfx
 		status = PopulateL3rdHeader(whatToProcess.split(",")[0],WhichSide);
 		if(status == Constants.OK) {
 			PopulateL3rdBaseColor(whatToProcess.split(",")[0], WhichSide);
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -6888,7 +6909,7 @@ public class LowerThirdGfx
 		
 		status = PopulateL3rdHeader(whatToProcess.split(",")[0],whichSide);
 		if(status == Constants.OK) {
-			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(whichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -6966,7 +6987,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -7043,7 +7064,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 
-			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide, whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -7330,7 +7351,7 @@ public class LowerThirdGfx
 			HideAndShowL3rdSubStrapContainers(WhichSide);
 			setPositionOfLT(whatToProcess,WhichSide,config,lowerThird.getNumberOfSubLines());
 			
-			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0]);
+			return PopulateL3rdBody(WhichSide,whatToProcess.split(",")[0], matchAllData);
 		} else {
 			return status;
 		}
@@ -12939,6 +12960,31 @@ public class LowerThirdGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$InAnimations$img_HeroColur*TEXTURE*IMAGE SET " 
 						+ Constants.ILT20_HEROCOLOR + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 				break;
+			case "Control_F2":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$img_Base3*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_BASE3 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$img_Text3*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_TEXT3 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$img_Base1*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$img_Base2*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_BASE2 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Logo_Grp$img_Logo*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_LOGO + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				
+				if(lowerThird.getWhichTeamFlag().equalsIgnoreCase("SW")) {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
+				}else {
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1*TEXTURE*IMAGE SET " 
+							+ Constants.ILT20_TEXT1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InAnimations$img_HeroColur*TEXTURE*IMAGE SET " 
+						+ Constants.ILT20_HEROCOLOR + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				break;
 			case "Shift_I":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Impact_Sub$InfoGrp$InfoBase_Out$img_Base3*TEXTURE*IMAGE SET " 
 						+ Constants.ILT20_BASE3 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
@@ -14851,7 +14897,7 @@ public class LowerThirdGfx
 		return Constants.OK;
 	}
 	
-	public String ILT20L3rdBodyPart(int whichSide, String whatToProcess) throws JsonMappingException, JsonProcessingException, InterruptedException {
+	public String ILT20L3rdBodyPart(int whichSide, String whatToProcess, MatchAllData matchAllData) throws JsonMappingException, JsonProcessingException, InterruptedException {
 		
 		switch(whatToProcess) {
 		case "F5": case "F9": case "Control_a": case "Control_F5": case "d": case "e": case "Control_h": case "Alt_Shift_F3":
@@ -14914,6 +14960,111 @@ public class LowerThirdGfx
 		}
 		
 		switch(whatToProcess) {
+		case "Control_F2":
+        	int count = 0;
+        	
+        	for(int i=1;i<=8;i++) {
+        		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + i + "*ACTIVE SET 0\0", print_writers);
+            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + i + "*ACTIVE SET 0\0", print_writers);
+        	}
+        	
+        	if(PlayersList.size() <= 7) {
+        		count = 1;
+        		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+            	
+            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Select_TextType"
+            			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Select_Image_Icon"
+            			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+            	
+            	CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$select_Language"
+            			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+    			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
+    			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$English$txt_Name"
+    					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Icon_Grp$img_Icon"
+            			+ "*TEXTURE*IMAGE SET " + Constants.ILT20_ICONS + "Ball" + "\0", print_writers);
+        	}
+        	
+        	CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$select_Language"
+        			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BOWLING OPTIONS", "", null, 0, foreignLanguageDataList);
+			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$English$txt_Name"
+					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+        	
+        	for (Player bc : PlayersList) {
+        		if(bc.getRole().equalsIgnoreCase("All-rounder") || bc.getRole().equalsIgnoreCase("Bowler")) {
+        			count++;
+        			
+        			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+        			
+        			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Select_TextType"
+                			+ "*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Select_Image_Icon"
+                			+ "*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+							+ "$Select_Impact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+                	
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Flag$img_Flag"
+                			+ "*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + bc.getNationality() + " \0",print_writers);
+					
+					if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+								+ "*TEXTURE*IMAGE SET " + Constants.ILT20_LOCAL_PHOTO_PATH + team.getTeamBadge() + "\\\\" + "SMALL" + "\\\\" + bc.getPhoto() 
+								+ CricketUtil.PNG_EXTENSION + " \0",print_writers);
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+								+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ILT20_PHOTO_PATH + "Blank" + CricketUtil.PNG_EXTENSION + " \0",print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+								+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ILT20_PHOTO_PATH + "\\\\" + team.getTeamBadge() + "\\\\" 
+								+ "SMALL" + "\\\\" + bc.getPhoto() + CricketUtil.PNG_EXTENSION + " \0",print_writers);
+					}
+					
+					containerName = (count == 1 ? "$Name" : "$Name_Role");
+        			
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Name$select_Language"
+                			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+        			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.TICKERNAME, multilanguagedata, bc.getTicker_name(), "", null, 0, foreignLanguageDataList);
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Name$English$txt_Name"
+        					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+        			
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Role$select_Language"
+                			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+        			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, bc.getBowlingStyle(), "", null, 0, foreignLanguageDataList);
+        			
+        			
+        			if(bowlingCardList != null && !bowlingCardList.isEmpty()) {
+        				for(BowlingCard boc : bowlingCardList) {
+            				if(boc.getPlayerId() == bc.getPlayerId()) {
+            					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, boc.getWickets() + "-" + boc.getRuns() 
+            						+ " (" + CricketFunctions.OverBalls(boc.getOvers(), boc.getBalls()) + ")", "", null, 0, foreignLanguageDataList);
+            					
+            					String impactType = CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), boc.getPlayerId());
+            					if (!impactType.isEmpty()) {
+            						switch(impactType) {
+            						case "IMP_IN": //case "CON_IN":
+            							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+            									+ "$Select_Impact*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+            							break;
+            						case "IMP_OUT": //case "CON_IN":
+            							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+            									+ "$Select_Impact*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+            							break;
+            						}
+            					}
+            					break;
+            				}
+            			}
+        			}
+        			
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Role$English"
+        					+ "$txt_Role*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+        			
+        		}
+        	}
+        	break;
 		case "Control_Shift_O": 
   			int row_id = 0;
   			String englishEquationss,roless = "";
@@ -17725,7 +17876,7 @@ public class LowerThirdGfx
 		}
 		return Constants.OK;
 	}
-	public String PopulateL3rdBody(int whichSide, String whatToProcess) throws JsonMappingException, JsonProcessingException, InterruptedException {
+	public String PopulateL3rdBody(int whichSide, String whatToProcess, MatchAllData matchAllData) throws JsonMappingException, JsonProcessingException, InterruptedException {
 		if(whichSide == 1) {
 			containerName = "$Change_Out";
 		}else if(whichSide == 2) {
@@ -17741,7 +17892,7 @@ public class LowerThirdGfx
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_LowerThird$SublineGrp$Rows$Side" + whichSide +
 						"$3$Left$Maxsize*FUNCTION*Maxsize*DEFAULT_SCALE_X SET 1\0", print_writers);
 				
-				ILT20L3rdBodyPart(whichSide, whatToProcess);
+				ILT20L3rdBodyPart(whichSide, whatToProcess, matchAllData);
 				break;
 			case Constants.AFG_SERIES:
 				AfgL3rdBodyPart(whichSide, whatToProcess);

@@ -13,8 +13,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -18835,6 +18837,271 @@ public class InfobarGfx
 		case Constants.ILT20:
 			if(infobar.getSectionAnalytics() != null && !infobar.getSectionAnalytics().isEmpty()) {
 				switch(infobar.getSectionAnalytics().toUpperCase()) {
+				case "RECENT_FORM_BAT": case "RECENT_FORM_BALL":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Select_DataType*FUNCTION*Omo*vis_con SET 17\0",print_writers);
+					
+					int counter=0,row_id=0;
+					String MatchNam = "",Name="";
+					
+					player = CricketFunctions.getPlayerFromMatchData(FirstPlayerId, matchAllData); 
+					if(player == null) {
+						return "InfoBarPlayerProfile: Player Id not found [" + FirstPlayerId + "]";
+					}
+					
+					team = teams.stream().filter(tm->tm.getTeamId() == player.getTeamId()).findAny().orElse(null);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
+					
+					rowId = 0;
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+					
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.FIRSTNAME, multilanguagedata, player.getFirstname(),
+							"", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Name$English$txt_First_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.SURNAME, multilanguagedata, player.getSurname(),
+							"", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Info$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RECENT FORM", "", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Info$English$txt_Text*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_1$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_1$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + team.getTeamBadge() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_2$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_2$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + team.getTeamBadge() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_3$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_3$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + team.getTeamBadge() + "\0", print_writers);
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_4$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_BASE2 + team.getTeamBadge() + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+							+ "$Stat_4$img_Text2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + team.getTeamBadge() + "\0", print_writers);
+					
+					List<HeadToHeadPlayer> reversedHeadToHead = new ArrayList<>(headToHead);
+					Collections.reverse(reversedHeadToHead);
+					
+					Set<String> processedMatches = new HashSet<>();
+					Map<String, HeadToHeadPlayer> playerMatchData = new HashMap<>();
+					
+					switch(infobar.getSectionAnalytics().toUpperCase()) {
+					case "RECENT_FORM_BAT":
+						// FIRST PASS
+						for(HeadToHeadPlayer h2h : reversedHeadToHead) {
+							if(h2h.getTeam() == null || h2h.getOpponentTeam() == null)
+								continue;
+							if(!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4()))
+								continue;
+							if(h2h.getPlayerId() == FirstPlayerId) {
+								playerMatchData.put(h2h.getMatchFileName(), h2h);
+							}
+						}
+
+						// SECOND PASS
+						for(HeadToHeadPlayer h2h : reversedHeadToHead) {
+							if(h2h.getTeam() == null || h2h.getOpponentTeam() == null)
+								continue;
+							if(!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4()))
+								continue;
+							String matchFile = h2h.getMatchFileName();
+
+							// AVOID DUPLICATE MATCHES
+							if(processedMatches.contains(matchFile))
+								continue;
+							processedMatches.add(matchFile);
+							row_id++;
+							
+							if(row_id <= 4) {
+								MatchNam = matchFile.replace(".json", "");
+								Name = MatchNam.equalsIgnoreCase("ELIMINATOR") ? "ELM" : MatchNam.equalsIgnoreCase("QUALIFIER 1") ? "Q1"
+								        : MatchNam.equalsIgnoreCase("QUALIFIER 2") ? "Q2" : MatchNam.equalsIgnoreCase("SEMI FINAL 1") ? "SF1" 
+								        : MatchNam.equalsIgnoreCase("SEMI FINAL 2") ? "SF2" : MatchNam.replaceAll("(?i)^MATCH\\s*0*(\\d+)$", "M$1");
+								
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+										+ "$Stat_" + row_id + "$English$txt_StatHead*GEOM*TEXT SET " + Name + " v " + h2h.getOpponentTeam().getTeamName4() + "\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+										+ "$Stat_" + row_id + "$Hindi$txt_StatHead*GEOM*TEXT SET " + Name + " v " + h2h.getOpponentTeam().getTeamName4() + "\0", print_writers);
+
+								// PLAYER PLAYED
+								if(playerMatchData.containsKey(matchFile)) {
+									HeadToHeadPlayer ply = playerMatchData.get(matchFile);
+									if(ply.getInningStarted().contains("Y")) {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+												+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET " + (ply.getDismissed().contains("N")? ply.getRuns() + "*": ply.getRuns()) 
+												+ " (" + ply.getBallsFaced() + ")\0",print_writers);
+									}else {
+										CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+												+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET DNB\0",print_writers);
+									}
+								}
+								// PLAYER DID NOT PLAY
+								else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+											+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET DNP\0",print_writers);
+								}
+							}
+						}
+						break;
+					case "RECENT_FORM_BALL":
+						// FIRST PASS
+						for(HeadToHeadPlayer h2h : reversedHeadToHead) {
+							if(h2h.getTeam() == null || h2h.getOpponentTeam() == null)
+								continue;
+							if(!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4()))
+								continue;
+							if(h2h.getPlayerId() == FirstPlayerId) {
+								playerMatchData.put(h2h.getMatchFileName(), h2h);
+							}
+						}
+
+						// SECOND PASS
+						for(HeadToHeadPlayer h2h : reversedHeadToHead) {
+							if(h2h.getTeam() == null || h2h.getOpponentTeam() == null)
+								continue;
+							if(!h2h.getTeam().getTeamName4().equalsIgnoreCase(team.getTeamName4()))
+								continue;
+							String matchFile = h2h.getMatchFileName();
+							// AVOID DUPLICATE MATCHES
+							if(processedMatches.contains(matchFile))
+								continue;
+
+							processedMatches.add(matchFile);
+							row_id++;
+							MatchNam = matchFile.replace(".json", "");
+							Name = MatchNam.equalsIgnoreCase("ELIMINATOR") ? "ELM" : MatchNam.equalsIgnoreCase("QUALIFIER 1") ? "Q1"
+							        : MatchNam.equalsIgnoreCase("QUALIFIER 2") ? "Q2" : MatchNam.equalsIgnoreCase("SEMI FINAL 1") ? "SF1" 
+							        : MatchNam.equalsIgnoreCase("SEMI FINAL 2") ? "SF2" : MatchNam.replaceAll("(?i)^MATCH\\s*0*(\\d+)$", "M$1");
+
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+									+ "$Stat_" + row_id + "$English$txt_StatHead*GEOM*TEXT SET " + Name + " v " + h2h.getOpponentTeam().getTeamName4() + "\0", print_writers);
+							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+									+ "$Stat_" + row_id + "$Hindi$txt_StatHead*GEOM*TEXT SET " + Name + " v " + h2h.getOpponentTeam().getTeamName4() + "\0", print_writers);
+
+							// PLAYER PLAYED
+							if(playerMatchData.containsKey(matchFile)) {
+								HeadToHeadPlayer ply = playerMatchData.get(matchFile);
+								// DID NOT BOWL
+								if(ply.getBallsBowled() == 0) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+											+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET DNB\0",print_writers);
+								}else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+											+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET " + ply.getWickets() + "-" + ply.getRunsConceded() + " (" 
+											+ CricketFunctions.OverBalls(0, ply.getBallsBowled()) + ")\0",print_writers);
+								}
+							}
+							// PLAYER DID NOT PLAY
+							else {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Player_RecentForm"
+										+ "$Stat_" + row_id + "$txt_StatValue*GEOM*TEXT SET DNP\0",print_writers);
+							}
+						}
+						break;
+					}
+					break;
+				case "RECENT_FORM":
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Select_DataType*FUNCTION*Omo*vis_con SET 18\0",print_writers);
+					List<Fixture> fixture = new ArrayList<Fixture>();
+					for(Fixture fix : CricketFunctions.processAllFixtures(fixtures, teams)) {
+						if(fix.getWinnerteam() != null && !fix.getWinnerteam().isEmpty() && 
+								(fix.getHometeamid() == FirstPlayerId || fix.getAwayteamid() == FirstPlayerId)) {
+							fixture.add(fix);
+						}
+					}
+					
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Name$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Info$img_Base2*TEXTURE*IMAGE SET " + Constants.ILT20_TEXT2 + "SW" + "\0", print_writers);
+					
+					rowId = 0;
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Name$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+					
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_2, multilanguagedata, teams.get(FirstPlayerId-1).getTeamName1(),
+							"", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Name$English$txt_First_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.TEAM, CricketUtil.TEAMNAME_3, multilanguagedata, teams.get(FirstPlayerId-1).getTeamName1(),
+							"", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Name$English$txt_Last_Name*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Info$select_Language*FUNCTION*Omo*vis_con SET ",config, Constants.ILT20, print_writers, foreignLanguageOmo);
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "RECENT FORM", "", null, 0, foreignLanguageDataList);
+					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm"
+							+ "$Info$English$txt_Text*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+					
+					for(int i=fixture.size()-1;i>=0;i--) {
+						rowId = rowId + 1;
+						containerName = "";
+						containerName1 = "";
+						
+						if(rowId<=5) {
+							if(rowId == 1) {
+								containerName = "Data1Grp$txt_Head2";
+								containerName1 = "Data1Grp$txt_Data1";
+							}else if(rowId == 2) {
+								containerName = "Data2Grp$txt_Head3";
+								containerName1 = "Data2Grp$txt_Data2";
+							}else if(rowId == 3) {
+								containerName = "Data3Grp$txt_Head3";
+								containerName1 = "Data3Grp$txt_Data2";
+							}
+							
+//							String matchName = (fixture.get(i).getMatchfilename().equalsIgnoreCase("ELIMINATOR")?"ELM":fixture.get(i).getMatchfilename().equalsIgnoreCase("QUALIFIER 1")?"Q1":
+//								fixture.get(i).getMatchfilename().equalsIgnoreCase("QUALIFIER 2")?"Q2": fixture.get(i).getMatchfilename().equalsIgnoreCase("SEMI-FINAL 1") ? "SF1" : 
+//									fixture.get(i).getMatchfilename().equalsIgnoreCase("SEMI-FINAL 2") ? "SF2" :"M"+fixture.get(i).getMatchnumber());
+//							
+//							if(fixture.get(i).getHometeamid() == FirstPlayerId) {
+//								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$RecentForm$" + containerName + 
+//										"*GEOM*TEXT SET " + matchName + " v "+ fixture.get(i).getAway_Team().getTeamName1() + "\0", print_writers);
+//							}else {
+//								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section4$Side" + WhichSide + "$RecentForm$" + containerName + 
+//										"*GEOM*TEXT SET " + matchName + " v "+ fixture.get(i).getHome_Team().getTeamName1() + "\0", print_writers);
+//							}
+							
+							if(!fixture.get(i).getWinnerteam().equalsIgnoreCase("NR")) {
+								if(fixture.get(i).getHometeamid() == FirstPlayerId && fixture.get(i).getHome_Team().getTeamName1().equalsIgnoreCase(fixture.get(i).getWinnerteam())) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm$Stat_" + rowId + 
+											"$Select_Form*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+								}else if(fixture.get(i).getAwayteamid() == FirstPlayerId && fixture.get(i).getAway_Team().getTeamName1().equalsIgnoreCase(fixture.get(i).getWinnerteam())) {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm$Stat_" + rowId + 
+											"$Select_Form*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+								}else {
+									CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm$Stat_" + rowId + 
+											"$Select_Form*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+								}
+							}else {
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm$Stat_" + rowId + 
+										"$Select_Form*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+								CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_Infobar$Normal$Analytics$Side" + WhichSide + "$Team_RecentForm$Stat_" + rowId + 
+										"$DRAW$txt_StatValue*GEOM*TEXT SET " + fixture.get(i).getWinnerteam() + "\0", print_writers);
+							}
+						}else {
+							break;
+						}
+					}
+					break;
 				case "EXCELS_DATA":
 					
 					List<Map<String, String>> rows = CricketFunctions.readExcelsData(matchAllData);
@@ -19931,7 +20198,7 @@ public class InfobarGfx
 						    }
 							
 							String[] TitleData = new String[] {"FOURS", "SIXES", "BOUNDARY %"};
-							String[] StatData = new String[] {String.valueOf(bc.getFours()),String.valueOf(bc.getSixes()),String.valueOf(boundaryPercent)};
+							String[] StatData = new String[] {String.valueOf(bc.getFours()),String.valueOf(bc.getSixes()), String.valueOf(Math.floor(boundaryPercent * 10) / 10)};
 
 							// Now loop properly through both arrays
 							for (int i = 0; i < TitleData.length; i++) {

@@ -734,6 +734,23 @@ public class Animation
 			this.whichGraphicOnScreen = whatToProcess;
 			break;
 			
+		case "Control_F2":
+			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$Position_ScoreBug*"
+					+ "TRANSFORMATION*POSITION*X SET 80.0 \0",print_writers);
+			
+			if(infobar.getInfobar_status() != null) {
+				if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+					AnimateIn("ArrowLeft" + ",", print_writers, config); // Shrink infobar
+					TimeUnit.MILLISECONDS.sleep(1000);
+					infobar.setInfobar_status(Constants.SHRUNK_INFOBAR);
+				}
+			}
+			TimeUnit.MILLISECONDS.sleep(500);
+			
+			processAnimation(Constants.FRONT, print_writers, "anim_BowlingOption$In_Out", "START");
+			this.whichGraphicOnScreen = whatToProcess;
+			break;
+			
 		case "Shift_I":
 			if(whichGraphicOnScreen.equalsIgnoreCase("Shift_I")) {
 				processAnimation(Constants.FRONT, print_writers, "anim_POPUp_Impact_Sub$Change", "START");
@@ -6371,6 +6388,23 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_NextToBat$In_Out", "SHOW 0.0");
 				this.whichGraphicOnScreen = "";
 				break;
+			case "Control_F2":
+				processAnimation(Constants.FRONT, print_writers, "anim_BowlingOption$In_Out", "CONTINUE");
+				
+				TimeUnit.MILLISECONDS.sleep(500);
+				
+				if(infobar.getInfobar_status() != null) {
+					if(!infobar.getInfobar_status().equalsIgnoreCase(Constants.FORCED+Constants.SHRUNK_INFOBAR)) {
+						TimeUnit.MILLISECONDS.sleep(1000);
+						AnimateIn("ArrowRight" + ",", print_writers, config); // Restore infobar
+						infobar.setInfobar_status(Constants.TWO_LINER_INFOBAR);
+					}
+				}
+				
+				TimeUnit.MILLISECONDS.sleep(500);
+				processAnimation(Constants.FRONT, print_writers, "anim_BowlingOption$In_Out", "SHOW 0.0");
+				this.whichGraphicOnScreen = "";
+				break;	
 			case "Control_Shift_O":
 				processAnimation(Constants.FRONT, print_writers, "anim_PlayingXI$In_Out", "CONTINUE");
 				
@@ -9994,6 +10028,7 @@ public class Animation
 				processAnimation(Constants.FRONT, print_writers, "anim_LT_NameSuper", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_LT_Impact_Sub", "SHOW 0.0");
 				processAnimation(Constants.FRONT, print_writers, "anim_PlayingXI", "SHOW 0.0");
+				processAnimation(Constants.FRONT, print_writers, "anim_BowlingOption", "SHOW 0.0");
 
 				processAnimation(Constants.FRONT, print_writers, "anim_NextToBat", "SHOW 0.0");
 				
@@ -11591,7 +11626,11 @@ public class Animation
 						break;
 					case "Control_Shift_O":
 						previewCommand = "anim_InfoBar$Push 1.000 anim_PlayingXI$In_Out$In 1.780";
-						break;	
+						break;
+					case "Control_F2":
+						previewCommand = "anim_InfoBar$Push 1.000 anim_BowlingOption$In_Out 1.780 anim_BowlingOption$In_Out$In 1.780";
+						break;
+						
 					case "F6": case "Shift_F6": case "Control_F6":
 						previewCommand = "anim_InfoBar$Push 1.000 anim_LT_HowOut$In_Out$In 1.780";
 						break;

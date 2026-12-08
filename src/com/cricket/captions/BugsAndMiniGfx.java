@@ -6661,13 +6661,21 @@ public class BugsAndMiniGfx
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll$select_BatDataType"
 							+ "*FUNCTION*Omo*vis_con SET " + omo + "\0", print_writers);
 					
+					if(leagueTable.getLeagueTeams().get(i).getQualifiedStatus().toUpperCase().trim().equalsIgnoreCase("Q")) {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName
+								+ "$English$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName
+								+ "$Hindi$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+					}else {
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName
+								+ "$English$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName
+								+ "$Hindi$Qualify$Select_Qualify*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+					}
+					
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName 
 							+ "$select_Language*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-					if(leagueTable.getLeagueTeams().get(i).getQualifiedStatus().trim().equalsIgnoreCase("Q")) {
-						foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "Q", "", null, 0, foreignLanguageDataList);
-					}else {
-						foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(i+1), "", null, 0, foreignLanguageDataList);
-					}
+					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, String.valueOf(i+1), "", null, 0, foreignLanguageDataList);
 					CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$Mini_Pointstable$MiniOut$Data$BatRow_" + rowId + "$MiniPointsAll" + containerName 
 							+ "$English$txt_Rank*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
 					

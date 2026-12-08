@@ -4341,7 +4341,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 					  { value: 'PHASE_WISE_RUNRATE', text: 'PhaseWise RunRate' },
 					  { value: 'INNINGSBUILDER', text: 'Player Innings Builder' },
 					  { value: 'BATSMANBOUNDARY', text: 'BATSMAN BOUNDARY' },
-					  { value: 'RECENT_FORM', text: 'RECENT FORM' },
+					  { value: 'RECENT_FORM', text: 'RECENT FORM TEAM' },
 					];
 					
 					session_match.match.inning.forEach(function(inn){
@@ -4384,6 +4384,9 @@ function addItemsToList(whatToProcess,dataToProcess)
 					  { value: 'FOW', text: 'Fall Of Wickets' },
 					  { value: 'SPEED_THIS_OVER', text: 'Speed This Over' },
 					  { value: 'EXCELS_DATA', text: 'Excels Data' },
+					  { value: 'RECENT_FORM', text: 'RECENT FORM' },
+					  { value: 'RECENT_FORM_BAT', text: 'RECENT FORM BAT' },
+					  { value: 'RECENT_FORM_BALL', text: 'RECENT FORM BALL' },
 					];
 					
 					session_match.match.inning.forEach(function(inn){
@@ -4555,6 +4558,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 				
 						setDropdownOptionToSelectOptionArray($(teamSelect), 1);
 					} else if(this.value == 'BatMileStone' || this.value == 'BallMileStone'){
+									
 						let xballselect  = document.createElement('select');
 						xballselect.id = 'selectFreeText';
 						xballselect.name = xballselect.id;
@@ -4662,7 +4666,8 @@ function addItemsToList(whatToProcess,dataToProcess)
 						setDropdownOptionToSelectOptionArray($(ballselect),2);
 						cellCount = 3;
 					}else if(this.value == 'INNINGSBUILDER' || this.value == 'BATSMANBOUNDARY' || 
-						this.value === 'Batsman_Summary' || this.value === 'Batsman_Summary_Inning'){
+						this.value === 'Batsman_Summary' || this.value === 'Batsman_Summary_Inning' ||
+						this.value == 'RECENT_FORM_BAT'){
 						let xballselect  = document.createElement('select');
 						xballselect.id = 'selectFreeText';
 						xballselect.name = xballselect.id;
@@ -4699,7 +4704,7 @@ function addItemsToList(whatToProcess,dataToProcess)
 						setDropdownOptionToSelectOptionArray($(ballselect),1);
 						cellCount = 2;
 					}
-					else if(this.value == 'BowlerTimeLine' || this.value === 'BOWLERDOTS'){
+					else if(this.value == 'BowlerTimeLine' || this.value === 'BOWLERDOTS' || this.value == 'RECENT_FORM_BALL'){
 						let xballselect  = document.createElement('select');
 						xballselect.id = 'selectFreeText';
 						xballselect.name = xballselect.id;
