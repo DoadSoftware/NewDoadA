@@ -13087,6 +13087,14 @@ public class LowerThirdGfx
 //				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$gfx_Profile_LOF$Animations$StartWipe$img_Base1"
 //						+ "*TEXTURE*IMAGE SET " + Constants.ILT20_BASE3 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
 //				break;
+			case "F7": case "F11":
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT$LT_ALL$All$BaseAll$Side" + whichSide + "$OneTeam$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				break;
+			case "Control_s":  case "Control_f": 
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT$LT_ALL$All$BaseAll$Side" + whichSide + "$OneTeam$img_Base1"
+						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
+				break;
 			case "F5": 
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$LT$LT_ALL$All$BaseAll$Side" + whichSide + "$OneTeam$img_Base1"
 						+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE1 + lowerThird.getWhichTeamFlag() + "\0", print_writers);
