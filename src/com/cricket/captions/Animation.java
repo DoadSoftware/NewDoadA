@@ -2311,7 +2311,7 @@ public class Animation
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section2_Wipes$Wide*ACTIVE SET 0\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section2_Wipes$NoBall*ACTIVE SET 0\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section2_Wipes$HAT-TRICK*ACTIVE SET 0\0", print_writers);
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section2_Wipes$FreeHit*ACTIVE SET 1\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$Infobar$Section2_Wipes$FreeHit*ACTIVE SET 0\0", print_writers);
 				if(this.infobar.isInfobar_on_screen() == true && !this.infobar.isInfobar_pushed()) {
 					if(infobar.isFreeHit_on_screen() == false) {
 						processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$Section2$FreeHitIn", "START");
@@ -2321,7 +2321,7 @@ public class Animation
 						infobar.setFreeHit_on_screen(false);
 					}
 				}
-				processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$Section2_Wipes", "START");
+				//processAnimation(Constants.FRONT, print_writers, "Anim_Infobar$Section2_Wipes", "START");
 				break;
 			case "8":
 				TeamName = caption.this_infobarGfx.inning.getBowling_team().getTeamBadge();
