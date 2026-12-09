@@ -15030,15 +15030,15 @@ public class LowerThirdGfx
 								+ "SMALL" + "\\\\" + bc.getPhoto() + CricketUtil.PNG_EXTENSION + " \0",print_writers);
 					}
 					
-					containerName = (count == 1 ? "$Name" : "$Name_Role");
+					containerName = "$Name_Role";
         			
-        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Name$select_Language"
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Name$select_Language"
                 			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
         			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.TICKERNAME, multilanguagedata, bc.getTicker_name(), "", null, 0, foreignLanguageDataList);
-        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Name$English$txt_Name"
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Name$English$txt_Name"
         					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
         			
-        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Role$select_Language"
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Role$select_Language"
                 			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
         			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, bc.getBowlingStyle(), "", null, 0, foreignLanguageDataList);
         			
@@ -15067,7 +15067,7 @@ public class LowerThirdGfx
             			}
         			}
         			
-        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + containerName + "$Role$English"
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Role$English"
         					+ "$txt_Role*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
         			
         		}

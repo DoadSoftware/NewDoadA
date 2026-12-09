@@ -3761,13 +3761,14 @@ function addItemsToList(whatToProcess,dataToProcess)
 				option.text = 'Bowling End';
 				select.appendChild(option);
 				
-				/*option = document.createElement('option');
-				option.value = 'BOWLER_REPLACE';
-				option.text = 'Bowler Replace';
-				select.appendChild(option);*/
-				
 				switch($('#selected_broadcaster').val().toUpperCase()){
 				case 'TRI_SERIES': case 'AFG_SL_SERIES': case 'MT20': case 'TG20': case 'APLT20': case 'AFG_SERIES': case 'TEST_T20': case 'ILT20':
+					
+					option = document.createElement('option');
+					option.value = 'BOWLER_REPLACE';
+					option.text = 'Bowler Replace';
+					select.appendChild(option);
+					
 					option = document.createElement('option');
 					option.value = 'EXTRAS';
 					option.text = 'Extras';
