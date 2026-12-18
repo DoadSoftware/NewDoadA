@@ -3494,8 +3494,12 @@ public class ALL_FF
 							+ "*TEXTURE*IMAGE SET " + Constants.PAK_U19_BASE2 + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
 					break;
 				}
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Manhattan$TeamBageGrp$Select_BadgeType"
+						+ "$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + inning.getBatting_team().getTeamBadge() + "\0", print_writers);
+				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Manhattan$ManhattanHeaderGrp$SubHead"
-						+ "$txt_SubHead2*GEOM*TEXT SET " + matchAllData.getSetup().getMatchIdent() + "\0", print_writers);
+						+ "$txt_SubHead2*GEOM*TEXT SET " + "" + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Manhattan$ManhattanHeaderGrp$Header"
 						+ "$txt_SubHead1*GEOM*TEXT SET " + inning.getBatting_team().getTeamName1() + " v " + inning.getBowling_team().getTeamName1() + "\0", print_writers);
 				
@@ -3550,6 +3554,9 @@ public class ALL_FF
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Playing_XI_Image$BatTeamHeaderGrp$SubHead"
 							+ "$txt_SubHead2*GEOM*TEXT SET " + matchAllData.getSetup().getMatchIdent() + "\0", print_writers);
 				}
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Playing_XI_Image$TeamBageGrp$Select_BadgeType"
+						+ "$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + team.getTeamBadge() + "\0", print_writers);
+				
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Playing_XI_Image$BatTeamHeaderGrp$Header"
 						+ "$txt_SubHead1*GEOM*TEXT SET " + matchAllData.getSetup().getTournament() + "\0", print_writers);
@@ -3591,6 +3598,11 @@ public class ALL_FF
 						+ "$txt_TeamName*GEOM*TEXT SET " + matchAllData.getSetup().getHomeTeam().getTeamName1() + "\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Lineup_Both$BatHeaderGrp$Bottom_Header_Away"
 						+ "$txt_TeamName*GEOM*TEXT SET " + matchAllData.getSetup().getAwayTeam().getTeamName1() + "\0", print_writers);
+				
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Lineup_Both$TeamBageGrp$HomeTeam"
+						+ "$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + matchAllData.getSetup().getHomeTeam().getTeamBadge() + "\0", print_writers);
+				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Lineup_Both$TeamBageGrp$AwayTEam"
+						+ "$img_Badges*TEXTURE*IMAGE SET " + Constants.ACC_FLAG + matchAllData.getSetup().getAwayTeam().getTeamBadge() + "\0", print_writers);
 				break;
 
 			case "Control_F11": case "Shift_F11":
@@ -6084,9 +6096,9 @@ public class ALL_FF
 						+ "BottomInfoAll$txt_Overs*GEOM*TEXT SET " + CricketFunctions.OverBalls(inning.getTotalOvers(), inning.getTotalBalls()) + OverData1 + "\0", print_writers);
 				
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Manhattan$" + whichManh + "$"
-						+ "BottomInfoAll$txt_ExtrasText*GEOM*TEXT SET EXTRAS\0", print_writers);
+						+ "BottomInfoAll$img_Text1$$txt_RunRateText*GEOM*TEXT SET EXTRAS\0", print_writers);
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$Manhattan$" + whichManh + "$"
-						+ "BottomInfoAll$txt_Extras*GEOM*TEXT SET " + inning.getTotalExtras() + "\0", print_writers);
+						+ "BottomInfoAll$img_Text1$txt_RunRate*GEOM*TEXT SET " + inning.getTotalExtras() + "\0", print_writers);
 				break;
 			case "F4":
 				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$PartnershipCard$PartnershipDataAll$"
@@ -17396,7 +17408,7 @@ public class ALL_FF
 			}
 			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Graph$Overs_Axis$Data$"
 					+ "$txt_Tittle*GEOM*TEXT SET OVERS\0", print_writers);
-			for(int l = 1; l <= 9; l++) {
+			for(int l = 1; l <= 10; l++) {
 				switch (matchAllData.getSetup().getMatchType()) {
 				case CricketUtil.ODI: case CricketUtil.OD:
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Graph$Overs_Axis$Data$Arrange$"
@@ -17412,8 +17424,6 @@ public class ALL_FF
 					break;
 				}
 			}
-			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Graph$Overs_Axis$Data$Arrange$"
-					+ "txt_10*GEOM*TEXT SET \0", print_writers);
 			
 			for (int j = 1; j < manhattan.size(); j++) {
 				if(manhattan.get(j).getInningNumber() == inning.getInningNumber()) {
@@ -17492,6 +17502,8 @@ public class ALL_FF
 					
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Bars$Position"
 							+ "*FUNCTION*Grid*num_col SET " + j + "\0", print_writers);
+					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Bars$Position$" + j 
+							+ "*ACTIVE SET 1\0", print_writers);
 					
 					switch(config.getBroadcaster().toUpperCase()) {
 					case Constants.PAK_U19:
@@ -17501,6 +17513,8 @@ public class ALL_FF
 						break;
 					default:
 						lngth = ((195 * Integer.valueOf(manhattan.get(j).getOverTotalRuns())) / maxRuns);
+						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Bars$" + j + 
+								"$obj_ScaleY*TRANSFORMATION*SCALING*Y SET " + 1.0 + "\0", print_writers);
 						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$" + whichManhattan + "$Bars$" + j + 
 								"$obj_ScaleY" + powerPlay + value + "*GEOM*height SET " + lngth + "\0", print_writers);
 						break;
@@ -19519,8 +19533,6 @@ public class ALL_FF
 					CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$RunWorm$WormDataAll$Graph$Overs_Axis$Arrange$txt_" 
 							+ (l+1) + "*GEOM*TEXT SET " + txtIndex1 + "\0", print_writers);
 				}
-				CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*BACK_LAYER*TREE*$FullFrame_All$Main_GFX$Side" + WhichSide + "$RunWorm$WormDataAll$Graph$Overs_Axis$Arrange$txt_11" 
-						+ "*GEOM*TEXT SET \0", print_writers);
 				
 				
 				if(inn_count == 1) {
