@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
@@ -507,7 +508,10 @@ public class LowerThirdGfx
 		}
 		
 		bowlingCardList = inning.getBowlingCard();
-		PlayersList = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? matchAllData.getSetup().getHomeSquad() : matchAllData.getSetup().getAwaySquad());
+		//PlayersList = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? matchAllData.getSetup().getHomeSquad() : matchAllData.getSetup().getAwaySquad());
+		List<Player> squad = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId())? matchAllData.getSetup().getHomeSquad(): matchAllData.getSetup().getAwaySquad();
+		PlayersList = squad.stream().filter(p -> p.getRole() != null && (p.getRole().equalsIgnoreCase("All-rounder") || p.getRole().equalsIgnoreCase("Bowler"))).collect(Collectors.toList());
+		
 		team = (matchAllData.getSetup().getHomeTeamId() == inning.getBowlingTeamId() ? matchAllData.getSetup().getHomeTeam() :matchAllData.getSetup().getAwayTeam());
 	
 		lowerThird = new LowerThird("", "", "","", "","", 2, "",team.getTeamBadge(),null,null,null,null,null);
@@ -14976,36 +14980,52 @@ public class LowerThirdGfx
             	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + i + "*ACTIVE SET 0\0", print_writers);
         	}
         	
-        	if(PlayersList.size() <= 7) {
-        		count = 1;
-        		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
-            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+        	if(PlayersList.size() <= 6) {
+        		            	
+            	// 1. Single list: only bowlers/all-rounders with a PACE or SPIN style
+            	List<Player> bowlers = new ArrayList<>();
+            	for (Player bc : PlayersList) {
+            		String type = CricketFunctions.getBowlerType(bc.getBowlingStyle());
+        	        if ("PACE".equalsIgnoreCase(type) || "SPIN".equalsIgnoreCase(type)) {
+        	            bowlers.add(bc);
+        	        }
+            	}
+            	bowlers.sort(Comparator.comparingInt(p -> "PACE".equalsIgnoreCase(CricketFunctions.getBowlerType(p.getBowlingStyle())) ? 0 : 1));
             	
-            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Select_TextType"
-            			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
-            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Select_Image_Icon"
-            			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+            	count = 0;
+            	String currentType = "";
             	
-            	CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$select_Language"
-            			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-    			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
-    			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$English$txt_Name"
-    					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
-            	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Icon_Grp$img_Icon"
-            			+ "*TEXTURE*IMAGE SET " + Constants.ILT20_ICONS + "Ball" + "\0", print_writers);
-        	}
-        	
-        	CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$select_Language"
-        			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
-			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BOWLING OPTIONS", "", null, 0, foreignLanguageDataList);
-			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$English$txt_Name"
-					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
-        	
-        	for (Player bc : PlayersList) {
-        		if(bc.getRole().equalsIgnoreCase("All-rounder") || bc.getRole().equalsIgnoreCase("Bowler")) {
-        			count++;
-        			
-        			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+            	for (Player bc : bowlers) {
+            	    String type = CricketFunctions.getBowlerType(bc.getBowlingStyle());
+
+            	    // Type changed (first PACE player, then first SPIN player): add icon slot
+            	    if (!type.equalsIgnoreCase(currentType)) {
+            	        currentType = type;
+            	        count++;
+
+            	        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+            	        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+
+            	        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Select_TextType"
+            	                + "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+            	        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Select_Image_Icon"
+            	                + "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+
+            	        CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Head$Name$select_Language"
+            	                + "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+            	        foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
+            	        CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Head$Name$English$txt_Name"
+            	                + "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+
+            	        String iconName = "PACE".equalsIgnoreCase(type) ? "FastBowler" : "SpinBowler"; // use your real spin icon name
+            	        CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Icon_Grp$img_Icon"
+            	                + "*TEXTURE*IMAGE SET " + Constants.ILT20_ICONS + iconName + "\0", print_writers);
+            	    }
+
+            	    // Player slot
+            	    count++;
+
+            	    CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
                 	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
         			
         			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Select_TextType"
@@ -15069,8 +15089,103 @@ public class LowerThirdGfx
         			
         			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Role$English"
         					+ "$txt_Role*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
-        			
-        		}
+            	}
+        	}else {
+        		if(PlayersList.size() <= 7) {
+            		count = 1;
+            		CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+                	
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Select_TextType"
+                			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Select_Image_Icon"
+                			+ "*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+                	
+                	CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$select_Language"
+                			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+        			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, "", "", null, 0, foreignLanguageDataList);
+        			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row1$Head$Name$English$txt_Name"
+        					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+                	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$1$Icon_Grp$img_Icon"
+                			+ "*TEXTURE*IMAGE SET " + Constants.ILT20_ICONS + "Ball" + "\0", print_writers);
+            	}
+        		
+        		CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$select_Language"
+            			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+    			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, "BOWLING OPTIONS", "", null, 0, foreignLanguageDataList);
+    			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$InfoGrp$Text_Grp$img_Text3$English$txt_Name"
+    					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+    			
+    			for (Player bc : PlayersList) {
+            		if(bc.getRole().equalsIgnoreCase("All-rounder") || bc.getRole().equalsIgnoreCase("Bowler")) {
+            			count++;
+            			
+            			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "*ACTIVE SET 1\0", print_writers);
+                    	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "*ACTIVE SET 1\0", print_writers);
+            			
+            			CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Select_TextType"
+                    			+ "*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+                    	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Select_Image_Icon"
+                    			+ "*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+                    	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+    							+ "$Select_Impact*FUNCTION*Omo*vis_con SET 0\0", print_writers);
+                    	
+                    	CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Flag$img_Flag"
+                    			+ "*TEXTURE*IMAGE SET " + Constants.ILT20_FLAG + bc.getNationality() + " \0",print_writers);
+    					
+    					if(config.getPrimaryIpAddress().equalsIgnoreCase(Constants.LOCALHOST)) {
+    						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+    								+ "*TEXTURE*IMAGE SET " + Constants.ILT20_LOCAL_PHOTO_PATH + team.getTeamBadge() + "\\\\" + "SMALL" + "\\\\" + bc.getPhoto() 
+    								+ CricketUtil.PNG_EXTENSION + " \0",print_writers);
+    					}else {
+    						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+    								+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ILT20_PHOTO_PATH + "Blank" + CricketUtil.PNG_EXTENSION + " \0",print_writers);
+    						CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$img_Player"
+    								+ "*TEXTURE*IMAGE SET " + "\\\\" + config.getPrimaryIpAddress() + "\\\\" + Constants.ILT20_PHOTO_PATH + "\\\\" + team.getTeamBadge() + "\\\\" 
+    								+ "SMALL" + "\\\\" + bc.getPhoto() + CricketUtil.PNG_EXTENSION + " \0",print_writers);
+    					}
+    					
+    					containerName = "$Name_Role";
+            			
+            			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Name$select_Language"
+                    			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+            			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.PLAYER, CricketUtil.TICKERNAME, multilanguagedata, bc.getTicker_name(), "", null, 0, foreignLanguageDataList);
+            			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Name$English$txt_Name"
+            					+ "*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+            			
+            			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Role$select_Language"
+                    			+ "*FUNCTION*Omo*vis_con SET ", config, Constants.ILT20, print_writers, foreignLanguageOmo);
+            			foreignLanguageData = CricketFunctions.AssembleMultiLanguageData(CricketUtil.DICTIONARY, "", multilanguagedata, bc.getBowlingStyle(), "", null, 0, foreignLanguageDataList);
+            			
+            			
+            			if(bowlingCardList != null && !bowlingCardList.isEmpty()) {
+            				for(BowlingCard boc : bowlingCardList) {
+                				if(boc.getPlayerId() == bc.getPlayerId()) {
+                					foreignLanguageData = CricketFunctions.AssembleMultiLanguageData("", "", multilanguagedata, boc.getWickets() + "-" + boc.getRuns() 
+                						+ " (" + CricketFunctions.OverBalls(boc.getOvers(), boc.getBalls()) + ")", "", null, 0, foreignLanguageDataList);
+                					
+                					String impactType = CricketFunctions.checkBatAndBallImpactInOutPlayer(matchAllData.getEventFile().getEvents(), boc.getPlayerId());
+                					if (!impactType.isEmpty()) {
+                						switch(impactType) {
+                						case "IMP_IN": //case "CON_IN":
+                							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+                									+ "$Select_Impact*FUNCTION*Omo*vis_con SET 1\0", print_writers);
+                							break;
+                						case "IMP_OUT": //case "CON_IN":
+                							CricketFunctions.DoadWriteCommandToAllViz("-1 RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$TitleGrp$TitleAll$Data$" + count + "$Image_Grp$Impact_Sub"
+                									+ "$Select_Impact*FUNCTION*Omo*vis_con SET 2\0", print_writers);
+                							break;
+                						}
+                					}
+                					break;
+                				}
+                			}
+            			}
+            			
+            			CricketFunctions.DoadWriteVariousLanguageTextToEachViz("RENDERER*FRONT_LAYER*TREE*$gfx_BowlingOption$SublineGrp$Rows$img_Text1$Row" + count + "$Name_Role$Role$English"
+            					+ "$txt_Role*GEOM*TEXT SET ", config, Constants.ILT20, print_writers, foreignLanguageData);
+            		}
+            	}
         	}
         	break;
 		case "Control_Shift_O": 

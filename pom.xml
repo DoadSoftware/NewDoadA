@@ -8,7 +8,7 @@
 
     <groupId>NewDoadA</groupId>
     <artifactId>NewDoadA</artifactId>
-    <version>1.380</version>
+    <version>1.382</version>
     <packaging>war</packaging>
     <name>NewDoadA</name>
 
